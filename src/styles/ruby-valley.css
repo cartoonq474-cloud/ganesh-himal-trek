@@ -1,0 +1,25 @@
+/* Ruby Valley uses the shared homepage design, with only page-specific additions. */
+.ruby-hero{padding-top:42px}
+.ruby-breadcrumb{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:.875rem;color:#fff;margin-bottom:28px}
+.ruby-breadcrumb a{color:white;text-decoration:underline;text-underline-offset:4px}
+.ruby-breadcrumb span[aria-current]{color:#e2ece6}
+.ruby-highlights{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px;margin-top:32px}
+.ruby-highlights article>svg{width:25px;height:25px;color:var(--rust);margin-bottom:12px}
+.ruby-highlights article h3{margin-bottom:10px}
+.ruby-highlights article p{font-size:1rem;line-height:1.7}
+.ruby-planning-note{display:flex;gap:14px;border:1px solid #d2dfd7;background:#edf4ee;padding:20px;border-radius:14px;margin-top:30px}
+.ruby-planning-note>svg{width:22px;height:22px;flex-shrink:0;margin-top:4px}
+.ruby-planning-note p{font-size:.875rem;line-height:1.75}.ruby-planning-note strong{display:block;color:var(--forest);margin-bottom:5px}
+.ruby-route-outline{padding:28px;background:var(--home-soft);border:1px solid var(--home-line);border-radius:18px;scroll-margin-top:90px}
+.ruby-route-outline ol{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:22px 0}
+.ruby-route-outline li{padding:8px 13px;border:1px solid #d3dfd6;background:white;border-radius:8px;font-size:.9375rem;line-height:1.6}
+.ruby-route-outline p{font-size:.875rem;line-height:1.7}
+.ruby-planning-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;margin-top:38px}
+.ruby-planning-grid h3{margin:18px 0 12px}.ruby-planning-grid p{font-size:1rem;line-height:1.75}
+.ruby-planning-grid .home-text-link{font-size:.9375rem;margin-top:8px}
+.ruby-packing{padding-top:50px;margin-top:44px;border-top:1px solid var(--home-line)}
+.ruby-pack-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.ruby-pack-grid article{border:1px solid var(--home-line);border-radius:14px;padding:26px}
+.ruby-pack-grid p{font-size:1rem;margin-top:12px}
+@media(max-width:1023px){.ruby-planning-grid{grid-template-columns:1fr 1fr;gap:28px}}
+@media(max-width:640px){.ruby-hero{padding-top:30px}.ruby-breadcrumb{margin-bottom:25px;font-size:.875rem}.ruby-highlights,.ruby-planning-grid,.ruby-pack-grid{grid-template-columns:1fr;gap:24px}.ruby-highlights{margin-top:28px}.ruby-planning-note{padding:18px;gap:10px}.ruby-route-outline{padding:22px}.ruby-route-outline li{font-size:.875rem}.ruby-pack-grid article{padding:22px}.ruby-packing{padding-top:34px;margin-top:32px}.trip-price-on-request strong{font-size:2rem}}

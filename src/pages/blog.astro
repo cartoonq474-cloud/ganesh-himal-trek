@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogLibrary from '../components/BlogLibrary.astro';
+import { getBlogPosts } from '../lib/blog';
+import mountainBanner from '../assets/preview/everest-base-camp-nuptse-view-lobuche-19.jpg';
+import '../styles/blog.css';
+const hasTemplatePreview = (await getBlogPosts(true)).some(post => post.id === 'blog-template' && post.data.preview);
+---
+<BaseLayout title="Blog & Trekking Guides | Ganesh Himal Trek" description="Explore Ganesh Himal route guides, Ruby Valley itinerary ideas, practical trek planning and stories from travellers and our mountain team.">
+  <div class="blog-page">
+    <section class="blog-hero" aria-labelledby="blog-title"><Image class="blog-hero-image" src={mountainBanner} alt="" widths={[640, 1280, 1920]} sizes="100vw" width={1920} format="webp" loading="eager" fetchpriority="high" /><div class="container"><span class="blog-pill">Himalayan insights</span><h1 id="blog-title">Blog & Trekking Guides</h1><p>Route inspiration, practical planning advice and stories from the people who know the trails.</p></div></section>
+    <section class="blog-feature-section container" aria-labelledby="blog-feature-title"><article class="blog-feature"><div class="blog-feature-media"><img src="/images/team/kamal-gurung.avif" alt="Kamal Gurung beside a mountain lake" width="1287" height="1287" loading="lazy" decoding="async" /></div><div class="blog-feature-body"><span class="blog-pill">Featured story</span><h2 id="blog-feature-title">Meet the people behind your Himalayan journey</h2><p>Get to know our guides, expedition leaders and logistics specialists, from their experience on the trails to the languages they speak.</p><a class="blog-primary-link" href="/our-team/">Meet our team <span aria-hidden="true">→</span></a></div></article></section>
+    {hasTemplatePreview && <div class="container blog-template-preview"><span><strong>Our new article layout</strong> Explore the reusable design for upcoming trail notes and guides.</span><a href="/blog-template/">Preview a blog post</a></div>}
+    <BlogLibrary />
+    <section class="blog-contact"><div class="container"><div><span class="blog-pill">Let’s make it personal</span><h2>Ready to plan your next journey?</h2><p>Tell us what caught your interest. We’ll help you explore the route, timing and details.</p></div><a href="/contact-us/" class="blog-primary-link">Talk to our team <span aria-hidden="true">→</span></a></div></section>
+  </div>
+</BaseLayout>

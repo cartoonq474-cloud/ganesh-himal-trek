@@ -1,0 +1,52 @@
+/* Shared two-row header. The contact bar scrolls; the navigation stays visible. */
+:root{--trek-header-height:96px}
+.trek-header-wrap{width:min(1440px,calc(100% - 48px));margin-inline:auto}
+.trek-topbar{background:#12251e;color:#f1f5f2;font-size:13px;line-height:1.4}
+.trek-topbar-inner,.trek-contacts,.trek-shortcuts{display:flex;align-items:center;gap:22px}
+.trek-topbar-inner{justify-content:space-between;min-height:40px}
+.trek-topbar a,.trek-mobile-shortcuts a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.trek-topbar a{min-height:36px}
+.trek-topbar a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.trek-topbar svg,.trek-mobile-shortcuts svg{width:16px;height:16px;flex-shrink:0}
+.trek-topbar img,.trek-mobile-shortcuts img{object-fit:contain;flex-shrink:0}
+.trek-owl{background:white;border-radius:3px;padding:2px}
+.trek-shortcuts .trek-departures{background:#fa6427;padding:0 14px;min-height:32px;border-radius:999px;color:white;font-weight:700}
+.trek-email-short{display:none}
+.trek-header{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid #dce5dd;box-shadow:0 2px 8px #173f3605}
+.trek-header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:var(--trek-header-height)}
+.trek-header .brand{flex-shrink:0}
+#trek-navigation{display:flex;align-items:center;gap:4px;font-size:15px;font-weight:600;line-height:1.5}
+#trek-navigation>a,.trek-dropdown>summary{display:flex;align-items:center;gap:7px;padding:14px 12px;white-space:nowrap;min-height:48px;color:#18382f}
+#trek-navigation>a:hover,.trek-dropdown>summary:hover,#trek-navigation a[aria-current=page],.trek-dropdown>summary.trek-group-active{color:#17764e;background:#f1f6f2}
+.trek-dropdown{position:relative}
+.trek-dropdown>summary{cursor:pointer;list-style:none}
+.trek-dropdown>summary::-webkit-details-marker{display:none}
+.trek-dropdown>summary svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .15s}
+.trek-dropdown[open]>summary svg{transform:rotate(180deg)}
+.trek-dropdown-panel{position:absolute;top:100%;left:0;min-width:220px;padding:8px;background:#fff;border:1px solid #dce5dd;border-radius:8px;box-shadow:0 12px 30px #173f361c}
+.trek-dropdown-panel a{display:block;padding:12px;border-radius:4px;white-space:nowrap}
+.trek-dropdown-panel a:hover{background:#f1f6f2;color:#17764e}
+#trek-navigation>.trek-header-cta{background:#218b5b;color:#fff;border-radius:4px;padding:14px 20px;margin-left:12px;gap:16px}
+#trek-navigation>.trek-header-cta:hover{background:#176b45;color:white}
+.trek-menu-toggle{display:none;align-items:center;gap:7px;min-height:44px;padding:8px 12px;background:white;border:1px solid #dce5dd;border-radius:5px;color:#173f36;font-size:14px;font-weight:600}
+.trek-menu-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.trek-mobile-shortcuts{display:none}
+html.home-document{scroll-padding-top:calc(var(--trek-header-height) + 76px)}
+.home-page .home-section-nav{top:var(--trek-header-height)}
+.home-page .trip-price-card{top:calc(var(--trek-header-height) + 80px);max-height:calc(100dvh - var(--trek-header-height) - 96px)}
+@media(max-width:1399px){.trek-topbar-inner,.trek-contacts,.trek-shortcuts{gap:14px}.trek-topbar{font-size:12px}#trek-navigation>a,.trek-dropdown>summary{padding-inline:9px}#trek-navigation{font-size:14px}.trek-header-inner{gap:14px}}
+@media(max-width:1199px){
+  :root{--trek-header-height:88px}
+  .trek-shortcuts{display:none}.trek-contacts{justify-content:space-between;width:100%;gap:12px}.trek-topbar{font-size:13px}.trek-topbar-inner{min-height:36px}
+  .trek-menu-toggle{display:flex}.trek-header-inner{flex-wrap:wrap}
+  #trek-navigation{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:white;border-bottom:1px solid #dce5dd;padding:12px 24px 20px;max-height:calc(100dvh - var(--trek-header-height) - 40px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 12px 20px #173f3612}
+  #trek-navigation.is-open{display:flex}
+  #trek-navigation>a,.trek-dropdown>summary{padding:12px;font-size:15px}.trek-dropdown>summary{justify-content:space-between}
+  .trek-dropdown-panel{position:static;border:0;border-left:2px solid #dce5dd;border-radius:0;box-shadow:none;margin:0 12px 8px;padding:0 8px}
+  #trek-navigation>.trek-header-cta{margin:12px 0;justify-content:center}
+  .trek-mobile-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;border-top:1px solid #dce5dd;padding-top:12px}
+  .trek-mobile-shortcuts a{padding:10px 0;font-size:13px;min-height:44px}
+}
+@media(max-width:1023px){.home-page .trip-price-card{max-height:none}}
+@media(max-width:640px){.trek-header-wrap{width:calc(100% - 32px)}.trek-email-full{display:none}.trek-email-short{display:inline}.trek-menu-toggle{padding:8px}.trek-header-inner{gap:8px}#trek-navigation{padding-inline:16px}.trek-mobile-shortcuts{column-gap:8px}.trek-mobile-shortcuts a{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.trek-dropdown>summary svg{transition:none}}

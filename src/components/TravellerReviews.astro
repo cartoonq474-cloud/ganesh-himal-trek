@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import HomeIcon from './HomeIcon.astro';
+import ReviewCard from './ReviewCard.astro';
+import { reviewContent, hasReviews } from '../data/reviews';
+import '../styles/reviews.css';
+const { videos, customers, platforms } = reviewContent;
+const tabs = [
+  { id: 'videos', label: 'Video Reviews', icon: 'video', show: videos.length },
+  { id: 'customers', label: 'Customer Reviews', icon: 'chat', show: customers.length },
+  { id: 'platforms', label: 'Platform Reviews', icon: 'star', show: platforms.length },
+].filter(tab => tab.show);
+---
+{hasReviews && <section id="reviews" class="home-section traveller-reviews" aria-labelledby="reviews-heading" data-reviews>
+  <div class="home-wrap">
+    <div class="home-heading home-heading-center reviews-heading"><p class="home-eyebrow">Journeys worth sharing</p><h2 id="reviews-heading">Stories from the trail</h2><p>Traveller stories from Himalayan trails and journeys across Nepal.</p></div>
+    <p class="reviews-attribution">Selected review summaries from Google and Tripadvisor. Each traveller’s original trip is shown below.</p>
+    <nav class="reviews-tabs" aria-label="Review categories" data-review-tabs>{tabs.map(tab => <a id={`review-tab-${tab.id}`} href={`#review-panel-${tab.id}`}><HomeIcon name={tab.icon} />{tab.label}</a>)}</nav>
+
+    {videos.length > 0 && <div id="review-panel-videos" class="reviews-panel" data-review-panel>
+      <h3 class="reviews-fallback-heading">Video reviews</h3>
+      <div class="review-rail" id="review-video-rail" tabindex="0" aria-label="Video stories; scroll for more" data-review-rail>
+        {videos.map((video, index) => <article class="review-video-card">
+          <Image src={video.poster} alt={video.posterAlt} widths={[320, 640]} sizes="(max-width: 640px) 82vw, (max-width: 1023px) 44vw, 380px" width={640} format="webp" loading="lazy" />
+          <div class="review-video-shade"></div>
+          <div class="review-video-top"><span class="review-video-label">Traveller film</span><span>{video.country || String(index + 1).padStart(2, '0')}</span></div>
+          {video.videoUrl && <button class="review-play" type="button" data-review-video={video.id} aria-label={`Play ${video.title}`} hidden><HomeIcon name="play" /></button>}
+          <div class="review-video-copy"><span>{video.name}</span><h3>{video.title}</h3><p>{video.trip}</p></div>
+          <template data-review-video-template={video.id}><h3>{video.title}</h3>
+            {video.videoUrl && <><video controls playsinline preload="none" poster={video.poster.src} aria-label={video.title}><source src={video.videoUrl} />{video.captionsUrl && <track kind="captions" src={video.captionsUrl} srclang="en" label="English" default />}</video><p><a href={video.videoUrl} target="_blank" rel="noopener noreferrer">Open video directly ↗</a></p>{video.transcript && <details><summary>Read transcript</summary><p>{video.transcript}</p></details>}</>}
+          </template>
+          {video.videoUrl && <noscript><a class="review-video-direct" href={video.videoUrl}>Watch video ↗</a></noscript>}
+        </article>)}
+      </div>
+      <div class="review-rail-footer"><p>Real voices. Personal perspectives.</p><div class="review-rail-controls" data-rail-controls="review-video-rail" hidden><button type="button" data-direction="-1" aria-label="Previous video stories">←</button><span data-rail-status aria-live="polite"></span><button type="button" data-direction="1" aria-label="Next video stories">→</button></div></div>
+    </div>}
+
+    {customers.length > 0 && <div id="review-panel-customers" class="reviews-panel" data-review-panel>
+      <h3 class="reviews-fallback-heading">Customer reviews</h3>
+      <div class="review-rail review-customer-rail" id="review-customer-rail" tabindex="0" aria-label="Customer reviews; scroll for more" data-review-rail>{customers.map(review => <ReviewCard review={review} />)}</div>
+      <div class="review-rail-footer"><p>Explore {customers.length} traveller stories. Follow the source links to read more.</p><div class="review-rail-controls" data-rail-controls="review-customer-rail" hidden><button type="button" data-direction="-1" aria-label="Previous customer reviews">←</button><span data-rail-status aria-live="polite"></span><button type="button" data-direction="1" aria-label="Next customer reviews">→</button></div></div>
+    </div>}
+
+    {platforms.length > 0 && <div id="review-panel-platforms" class="reviews-panel" data-review-panel>
+      <h3 class="reviews-fallback-heading">Platform reviews</h3>
+      <nav class="review-platform-tabs" aria-label="Review platforms" data-review-tabs>{platforms.map(platform => <a id={`review-tab-${platform.id}`} href={`#review-panel-${platform.id}`}><img class={`review-platform-logo review-platform-logo-${platform.id}`} src={platform.logo} alt="" width={platform.id === 'google' ? 22 : 28} height={platform.id === 'google' ? 22 : 18} loading="lazy" decoding="async" /><span>{platform.id === 'google' ? 'Google Reviews' : platform.name}</span></a>)}</nav>
+      {platforms.map(platform => <div id={`review-panel-${platform.id}`} data-review-panel class="review-platform-panel">
+        <h3 class="reviews-fallback-heading">{platform.name}</h3>
+        {platform.profileUrl && <div class="review-platform-summary"><div><strong>Traveller reviews on {platform.name}</strong>
+          {platform.rating !== undefined && platform.count !== undefined && platform.checkedAt ? <p><span class="review-platform-score">★ {platform.rating.toFixed(1)}</span> / 5 · {platform.count.toLocaleString('en-US')} reviews <span>· Checked {new Date(platform.checkedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</span></p> : <p>Read the latest ratings and traveller feedback on the original profile.</p>}
+        </div><a class="home-button home-button-outline" href={platform.profileUrl} target="_blank" rel="noopener noreferrer">Visit {platform.name} ↗</a></div>}
+        <div class="review-platform-grid">{platform.reviews.map(review => <ReviewCard review={review} light />)}</div>
+        {platform.profileUrl && <p class="review-source-link"><a class="home-text-link" href={platform.profileUrl} target="_blank" rel="noopener noreferrer">Read reviews on {platform.name} ↗</a></p>}
+      </div>)}
+    </div>}
+
+    <div class="reviews-bottom"><p>More perspectives from the trail.</p><a class="home-button" href="/reviews/">Read all traveller stories <span aria-hidden="true">→</span></a></div>
+  </div>
+  <dialog class="review-dialog" aria-labelledby="review-dialog-title"><div class="review-dialog-header"><h2 id="review-dialog-title">Traveller story</h2><button type="button" data-review-close aria-label="Close traveller story" autofocus>Close <span aria-hidden="true">×</span></button></div><div data-review-dialog-body></div></dialog>
+</section>}
+<script>
+  import '../scripts/reviews';
+</script>

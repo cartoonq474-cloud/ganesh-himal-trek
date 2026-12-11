@@ -1,0 +1,8 @@
+---
+import HomeIcon from './HomeIcon.astro';
+interface Props { icon: string; category: string; }
+const { icon, category } = Astro.props;
+---
+<div class:list={['blog-artwork', 'blog-artwork-' + category]} aria-hidden="true">
+  {category === 'route-guides' ? <><svg viewBox="0 0 560 360" preserveAspectRatio="xMidYMid slice" fill="none"><circle cx="416" cy="78" r="35" fill="#dfc69a"/><path d="m0 270 138-182 103 124 70-156 249 234v70H0Z" fill="#799785"/><path d="m0 305 160-135 79 97 115-123 206 173v43H0Z" fill="#416d58"/><path d="m0 344 182-103 96 78 138-87 144 97v31H0Z" fill="#1a4938"/><path d="m112 124 26-36 43 52-30-10-13 12-9-21-17 3ZM289 105l22-49 70 66-44-13-17 9-15-22-16 9Z" fill="#eff4e9"/><path d="M275 354c67-45-48-58-5-94s85-30 59-60" stroke="#dfc69a" stroke-width="3" stroke-dasharray="6 8" stroke-linecap="round"/></svg><span class="blog-artwork-symbol"><HomeIcon name={icon} /></span></> : <><span class="blog-artwork-orbit"></span><HomeIcon name={icon} /></>}
+</div>

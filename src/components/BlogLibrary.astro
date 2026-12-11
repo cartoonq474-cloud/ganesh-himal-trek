@@ -1,0 +1,51 @@
+---
+import BlogArtwork from './BlogArtwork.astro';
+import { Image } from 'astro:assets';
+import { blogCategories, blogEntries as guideEntries } from '../data/blog';
+import { getBlogPosts, postHref } from '../lib/blog';
+const blogEntries = [...(await getBlogPosts()).map(post => ({ category: post.data.category, title: post.data.title, description: post.data.description, href: postHref(post.id), label: 'Blog article', icon: 'document', hero: post.data.hero, heroAlt: post.data.heroAlt })), ...guideEntries.map(entry => ({ ...entry, hero: undefined, heroAlt: "" }))];
+---
+<section class="blog-library container" aria-labelledby="blog-library-heading" data-blog-library>
+  <div class="blog-library-heading"><div><span class="blog-pill">Explore all guides</span><h2 id="blog-library-heading">Trekking guides & stories <span>({blogEntries.length})</span></h2><p>Explore route ideas, planning advice and perspectives from the trail.</p></div><form class="blog-search" role="search" hidden><label class="sr-only" for="blog-search">Search guides</label><input type="search" id="blog-search" name="search" placeholder="Search guides by keyword…" autocomplete="off" /><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></form></div>
+  <div class="blog-filters" aria-label="Filter guides by topic" hidden><button type="button" data-blog-filter="all" aria-pressed="true">All guides ({blogEntries.length})</button>{blogCategories.map(category => <button type="button" data-blog-filter={category.id} aria-pressed="false">{category.title} ({blogEntries.filter(entry => entry.category === category.id).length})</button>)}</div>
+  <p class="blog-result-count" data-blog-count role="status" aria-live="polite" aria-atomic="true">Showing all {blogEntries.length} guides</p>
+  <div class="blog-card-grid">
+    {blogEntries.map(entry => <article class="blog-entry" data-blog-entry data-category={entry.category} data-search={[entry.title, entry.description, entry.label, blogCategories.find(category => category.id === entry.category)?.title].join(' ').toLowerCase()}>
+      <div class="blog-entry-media">{entry.hero ? <Image src={entry.hero} alt={entry.heroAlt} width={640} widths={[320, 480, 640, 960]} format="avif" quality={50} sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1023px) calc((100vw - 72px) / 2), 400px" loading="lazy" /> : entry.href === '/our-team/' ? <img src="/images/team/hemlal-gurung.avif" alt="Hemlal Gurung in the mountains" width="952" height="952" loading="lazy" decoding="async" /> : <BlogArtwork icon={entry.icon} category={entry.category} />}<span class="blog-entry-badge">{entry.label}</span></div>
+      <div class="blog-entry-body"><h3><a href={entry.href}>{entry.title}</a></h3><p>{entry.description}</p><div class="blog-entry-footer"><a href={entry.href}>Read {entry.href === '/reviews/' ? 'stories' : entry.href === '/our-team/' ? 'profiles' : 'guide'} <span aria-hidden="true">→</span><span class="sr-only">: {entry.title}</span></a><span>{blogCategories.find(category => category.id === entry.category)?.title}</span></div></div>
+    </article>)}
+  </div>
+  <div class="blog-empty" data-blog-empty hidden><h3>No matching guides</h3><p>Try another topic or search word.</p><button type="button" data-blog-reset>Show all guides</button></div>
+</section>
+<script>
+  const library = document.querySelector<HTMLElement>('[data-blog-library]');
+  if (library) {
+    const form = library.querySelector<HTMLFormElement>('.blog-search')!;
+    const search = library.querySelector<HTMLInputElement>('#blog-search')!;
+    const filters = Array.from(library.querySelectorAll<HTMLButtonElement>('[data-blog-filter]'));
+    const entries = Array.from(library.querySelectorAll<HTMLElement>('[data-blog-entry]'));
+    const count = library.querySelector<HTMLElement>('[data-blog-count]')!;
+    const empty = library.querySelector<HTMLElement>('[data-blog-empty]')!;
+    const requestedCategory = new URLSearchParams(window.location.search).get('category');
+    let active = filters.some(filter => filter.dataset.blogFilter === requestedCategory) ? requestedCategory! : 'all';
+    const update = () => {
+      const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let visible = 0;
+      entries.forEach(entry => {
+        const match = (active === 'all' || entry.dataset.category === active) && words.every(word => (entry.dataset.search || '').includes(word));
+        entry.hidden = !match;
+        if (match) visible++;
+      });
+      filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter.dataset.blogFilter === active)));
+      count.textContent = visible === entries.length ? 'Showing all ' + visible + ' guides' : 'Showing ' + visible + ' of ' + entries.length + ' guides';
+      empty.hidden = visible > 0;
+    };
+    form.hidden = false;
+    library.querySelector<HTMLElement>('.blog-filters')!.hidden = false;
+    form.addEventListener('submit', event => event.preventDefault());
+    search.addEventListener('input', update);
+    filters.forEach(filter => filter.addEventListener('click', () => { active = filter.dataset.blogFilter || 'all'; update(); }));
+    library.querySelector<HTMLButtonElement>('[data-blog-reset]')!.addEventListener('click', () => { search.value = ''; active = 'all'; update(); search.focus(); });
+    update();
+  }
+</script>

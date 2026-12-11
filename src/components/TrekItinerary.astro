@@ -1,0 +1,93 @@
+---
+import { Image, getImage } from 'astro:assets';
+import HomeIcon from './HomeIcon.astro';
+import { trekDays as baseCampDays, baseCampTrek, type TrekDay } from '../data/base-camp-trek';
+import { homeImages } from '../data/home-images';
+interface Props { days?: TrekDay[]; name?: string; intro?: string; route?: string; durationLabel?: string; }
+const { days: trekDays = baseCampDays, name = baseCampTrek.name, intro = 'From Kathmandu to the villages of Ruby Valley and the mountain camps around Kalo Seto Kunda.', route = 'base-camp', durationLabel = 'Arrival to departure' } = Astro.props;
+const dayCount = trekDays.length;
+
+const fullImages = Object.fromEntries(await Promise.all(Object.entries(homeImages).map(async ([key, photo]) => [key, await getImage({src: photo.src, width: Math.min(photo.src.width, 1440), format: 'webp', quality: 78})])));
+const initialPhoto = homeImages.trail;
+const initialImage = fullImages.trail;
+---
+<section id="itinerary" class="trip-itinerary" aria-labelledby="itinerary-title">
+  <div class="home-heading"><p class="home-eyebrow">Your journey, day by day</p><h2 id="itinerary-title">{name} itinerary</h2><p>{intro} Explore all {dayCount} days below.</p></div>
+  <p class="trip-itinerary-note">Altitudes and travel times are approximate. Daily timings, overnight locations and activities may change with conditions; your final proposal confirms the arrangements.</p>
+  <div class="trip-itinerary-toolbar"><span>{dayCount} days · {durationLabel}</span><button type="button" id="expand-itinerary" aria-controls="itinerary-days" hidden>Expand all days</button></div>
+  <div class="trip-day-list" id="itinerary-days">
+    {trekDays.map(day => <details class="trip-day" id={'day-'+day.day}>
+      <summary><div class="trip-day-heading"><h3><span>Day {day.day}:</span> {day.title}</h3><p>{day.location} — {day.altitude}</p></div><span class="trip-day-toggle"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5" /></svg></span></summary>
+      <div class="trip-day-content">
+        <dl class="trip-day-facts"><div><HomeIcon name="clock" /><dt>{day.timeLabel}:</dt><dd>{day.time}</dd></div><div><HomeIcon name="home" /><dt>Accommodation:</dt><dd>{day.accommodation}</dd></div><div><HomeIcon name="activity" /><dt>Activity:</dt><dd>{day.activity}</dd></div></dl>
+        <dl class="trip-day-stay"><div><HomeIcon name="cup" /><dt>Meals:</dt><dd>{day.meals}</dd></div><div><HomeIcon name="pin" /><dt>Overnight:</dt><dd>{day.overnight}</dd></div></dl>
+        <div class="trip-day-description">{day.paragraphs.map(paragraph => <p>{paragraph}</p>)}</div>
+        <div class="trip-day-gallery" aria-label={'Temporary photo gallery for day '+day.day}>
+          {day.photos.map((key,index) => { const photo = homeImages[key]; return <a href={fullImages[key].src} class="trip-photo-link" data-lightbox-photo data-day={day.day} data-photo-alt={photo.alt} data-photo-width={fullImages[key].options.width} data-photo-height={fullImages[key].options.height} aria-label={'Enlarge preview photo '+(index+1)+' for day '+day.day} target="_blank" rel="noopener noreferrer"><Image src={photo.src} alt={photo.alt} widths={[240,480]} sizes="(max-width: 640px) 40vw, (max-width: 1023px) 22vw, 15vw" width={480} format="webp" quality={75} loading="lazy" /><span class="trip-photo-zoom" aria-hidden="true">+</span></a>; })}
+        </div>
+        <p class="trip-photo-note">Temporary Everest-region photos for layout preview—not photographs of this day’s route. Select a photo to enlarge.</p>
+      </div>
+    </details>)}
+  </div>
+  <div class="home-cta-strip"><div><h3>Make this journey your next adventure.</h3><p>Share your dates and group size to discuss the {dayCount}-day trek.</p></div><a class="home-button home-button-white" href={'/contact-us/?route='+route}>Plan my trek</a></div>
+</section>
+<dialog id="itinerary-lightbox" class="trip-lightbox" aria-labelledby="lightbox-title" aria-describedby="lightbox-caption">
+  <div class="trip-lightbox-content"><div class="trip-lightbox-header"><h2 id="lightbox-title">Preview photography</h2><button type="button" id="lightbox-close" autofocus aria-label="Close photo gallery">Close <span aria-hidden="true">×</span></button></div><img id="lightbox-image" src={initialImage.src} alt={initialPhoto.alt} width={initialImage.options.width} height={initialImage.options.height} loading="lazy" decoding="async" /><p id="lightbox-caption">Temporary Everest-region photography, not this itinerary’s locations.</p><div class="trip-lightbox-controls"><button type="button" id="lightbox-previous">Previous photo</button><span id="lightbox-counter" role="status" aria-live="polite"></span><button type="button" id="lightbox-next">Next photo</button></div></div>
+</dialog>
+<script>
+  const expandButton = document.querySelector<HTMLButtonElement>('#expand-itinerary');
+  const days = Array.from(document.querySelectorAll<HTMLDetailsElement>('.trip-day'));
+  if (expandButton) {
+    expandButton.hidden = false;
+    const update = () => { expandButton.textContent = days.every(day => day.open) ? 'Collapse all days' : 'Expand all days'; };
+    expandButton.addEventListener('click', () => { const open = !days.every(day => day.open); days.forEach(day => { day.open = open; }); update(); });
+    days.forEach(day => day.addEventListener('toggle', update));
+  }
+
+  const dialog = document.querySelector<HTMLDialogElement>('#itinerary-lightbox');
+  const image = document.querySelector<HTMLImageElement>('#lightbox-image');
+  const title = document.querySelector<HTMLElement>('#lightbox-title');
+  const counter = document.querySelector<HTMLElement>('#lightbox-counter');
+  const close = document.querySelector<HTMLButtonElement>('#lightbox-close');
+  const previous = document.querySelector<HTMLButtonElement>('#lightbox-previous');
+  const next = document.querySelector<HTMLButtonElement>('#lightbox-next');
+  const photos = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-lightbox-photo]'));
+  let activePhotos: HTMLAnchorElement[] = [];
+  let activeIndex = 0;
+  let opener: HTMLAnchorElement | null = null;
+  const showPhoto = (index: number) => {
+    if (!image || !counter || !title || !activePhotos.length) return;
+    activeIndex = (index + activePhotos.length) % activePhotos.length;
+    const photo = activePhotos[activeIndex];
+    image.src = photo.href;
+    image.alt = photo.dataset.photoAlt || 'Temporary Everest-region photograph';
+    image.width = Number(photo.dataset.photoWidth) || 1440;
+    image.height = Number(photo.dataset.photoHeight) || 1080;
+    title.textContent = 'Day ' + photo.dataset.day + ' · Preview photography';
+    counter.textContent = (activeIndex + 1) + ' of ' + activePhotos.length;
+  };
+  if (dialog && typeof dialog.showModal === 'function') {
+    photos.forEach(photo => {
+      photo.setAttribute('aria-haspopup', 'dialog');
+      photo.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        opener = photo;
+        activePhotos = photos.filter(item => item.dataset.day === photo.dataset.day);
+        showPhoto(activePhotos.indexOf(photo));
+        dialog.showModal();
+        document.documentElement.classList.add('trip-lightbox-open');
+        close?.focus();
+      });
+    });
+    close?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => { document.documentElement.classList.remove('trip-lightbox-open'); opener?.focus(); });
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') { event.preventDefault(); showPhoto(activeIndex - 1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); showPhoto(activeIndex + 1); }
+    });
+    previous?.addEventListener('click', () => showPhoto(activeIndex - 1));
+    next?.addEventListener('click', () => showPhoto(activeIndex + 1));
+  }
+</script>

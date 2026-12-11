@@ -1,0 +1,409 @@
+[
+  {
+    "id": "lal-gurung",
+    "category": "leadership",
+    "name": "Lal Gurung",
+    "role": "Founder & Head of Trekking Operations",
+    "tag": "Dhading Native",
+    "facts": [
+      {
+        "label": "Experience",
+        "value": "20+ Years (100+ EBC, 80+ ABC, 80+ Mustang)"
+      },
+      {
+        "label": "Certifications",
+        "value": "NATHM & NMA Certified, Mountain Safety"
+      },
+      {
+        "label": "Specialties",
+        "value": "Guiding Standards, Route Planning, Mera Peak"
+      },
+      {
+        "label": "Languages",
+        "value": "English, Nepali, Hindi, Gurung"
+      }
+    ],
+    "quote": "Every Himalayan expedition begins with meticulous preparation and honest guidance from our home roots in Dhading.",
+    "bio": "",
+    "note": "",
+    "position": "center 15%",
+    "sourceImage": "https://namastehikingtrek.com/images/team/lal-gurung.avif",
+    "sourceProfile": "https://namastehikingtrek.com/team/lal-gurung.html",
+    "width": 259,
+    "height": 259
+  },
+  {
+    "id": "kamal-gurung",
+    "category": "leadership",
+    "name": "Kamal Gurung",
+    "role": "Managing Director & Lead Guide",
+    "tag": "Dhading Native",
+    "facts": [
+      {
+        "label": "Experience",
+        "value": "12+ Years (100+ EBC, 80+ Annapurna)"
+      },
+      {
+        "label": "Certifications",
+        "value": "NATHM Licensed, Wilderness First Aid"
+      },
+      {
+        "label": "Specialties",
+        "value": "Company Governance, Custom Itineraries, Lead Guiding"
+      },
+      {
+        "label": "Languages",
+        "value": "English, Nepali, Hindi"
+      }
+    ],
+    "quote": "We craft journeys that respect the mountain tempo and create lifelong connections with Nepal's local communities.",
+    "bio": "",
+    "note": "",
+    "position": "center 25%",
+    "sourceImage": "https://namastehikingtrek.com/images/team/kamal-gurung.avif",
+    "sourceProfile": "https://namastehikingtrek.com/team/kamal-gurung.html",
+    "width": 1287,
+    "height": 1287
+  },
+  {
+    "id": "bhagawan-kumal",
+    "category": "leadership",
+    "name": "Bhagawan Kumal",
+    "role": "Senior Trekking Guide & Team Leader",
+    "tag": "22+ Yrs Veteran",
+    "facts": [
+      {
+        "label": "Experience",
+        "value": "22+ Years (150+ EBC, 200+ ABC)"
+      },
+      {
+        "label": "Education",
+        "value": "Bachelor's Degree in Humanities"
+      },
+      {
+        "label": "Specialties",
+        "value": "High Himalayan Passes, Group Dynamics"
+      },
+      {
+        "label": "Languages",
+        "value": "English, Nepali, Hindi, Korean"
+      }
+    ],
+    "quote": "Two decades on the trails taught me that patient leadership and unwavering safety are the keys to every summit.",
+    "bio": "",
+    "note": "",
+    "position": "center 15%",
+    "sourceImage": "https://namastehikingtrek.com/images/team/bhagawan-kumal.avif",
+    "sourceProfile": "https://namastehikingtrek.com/team/bhagawan-kumal.html",
+    "width": 564,
+    "height": 564
+  },
+  {
+    "id": "bir-gurung",
+    "category": "leadership",
+    "name": "Bir Gurung (\"Prince\")",
+    "role": "Mountain Guide & Trek Leader",
+    "tag": "Dhading Native",
+    "facts": [
+      {
+        "label": "Experience",
+        "value": "12+ Years (100+ EBC, 200+ Annapurna)"
+      },
+      {
+        "label": "Education",
+        "value": "Bachelor's Degree, NATHM Licensed"
+      },
+      {
+        "label": "Specialties",
+        "value": "Thorong La, Cho La, Mountain Triage"
+      },
+      {
+        "label": "Languages",
+        "value": "English, Nepali, Hindi"
+      }
+    ],
+    "quote": "True mountain leadership is staying calm when conditions change and guiding every trekker safely across the pass.",
+    "bio": "",
+    "note": "",
+    "position": "center 20%",
+    "sourceImage": "https://namastehikingtrek.com/images/team/bir-gurung.avif",
+    "sourceProfile": "https://namastehikingtrek.com/team/bir-gurung.html",
+    "width": 268,
+    "height": 268
+  },
+  {
+    "id": "santa-bahadur-gurung",
+    "category": "guides",
+    "name": "Santa Bahadur Gurung",
+    "role": "Senior Trekking Guide",
+    "tag": "Dhading Native",
+    "facts": [
+      {
+        "label": "Experience",
+        "value": "10 Years (50+ EBC, 30+ Annapurna)"
+      },
+      {
+        "label": "Certifications",
+        "value": "NATHM Licensed, First Aid"
+      },
+      {
+        "label": "Specialties",
+        "value": "Everest, Upper Mustang, Annapurna"
+      },
+      {
+        "label": "Languages",
+        "value": "English, Nepali, Hindi"
+      }
+    ],
+    "quote": "Pacing and daily pulse oximeter monitoring keep every trekker safe and confident.",
+    "bio": "",
+    "note": "",
+    "position": "center 25%",
+    "sourceImage": "https://namastehikingtrek.com/images/team/santa-bahadur-gurung.avif",
+    "sourceProfile": "https://namastehikingtrek.com/team/santa-bahadur-gurung.html",
+    "width": 731,
+    "height": 731
+  },
+  {
+    "id": "david-gurung",
+    "category": "guides",
+    "name": "David Gurung",
+    "role": "Adventure Trekking Guide",
+    "tag": "B.A. Tourism Graduate",
+    "facts": [
+      {
+        "label": "Experience",
+        "value": "7 Years (Everest, ABC, Poon Hill)"
+      },
+      {
+        "label": "Certifications",
+        "value": "NATHM, B.A. in Tourism"
+      },
+      {
+        "label": "Specialties",
+        "value": "Solo Trekkers, Pacing, Photography"
+      },
+      {
+        "label": "Languages",
+        "value": "English, Nepali, Hindi"
+      }
+    ],
+    "quote": "Trekking should feel inspiring, never rushed. I focus on comfortable pacing.",
+    "bio": "",
+    "note": "",
+    "position": "center 25%",
+    "sourceImage": "https://namastehikingtrek.com/images/team/david-gurung.avif",
+    "sourceProfile": "https://namastehikingtrek.com/team/david-gurung.html",
+    "width": 1478,
+    "height": 1478
+  },
+  {
+    "id": "hemlal-gurung",
+    "category": "guides",
+    "name": "Hemlal Gurung",
+    "role": "Adventure Mountain Guide",
+    "tag": "Top-Rated Leader",
+    "facts": [
+      {
+        "label": "Experience",
+        "value": "9 Years (25+ EBC, 15+ Annapurna)"
+      },
+      {
+        "label": "Education",
+        "value": "+2 in Business Studies"
+      },
+      {
+        "label": "Specialties",
+        "value": "Teahouse Logistics, Crisis Calm"
+      },
+      {
+        "label": "Languages",
+        "value": "English, Nepali, Hindi"
+      }
+    ],
+    "quote": "When flight delays hit, staying calm and caring for our guests makes all the difference.",
+    "bio": "",
+    "note": "",
+    "position": "center 25%",
+    "sourceImage": "https://namastehikingtrek.com/images/team/hemlal-gurung.avif",
+    "sourceProfile": "https://namastehikingtrek.com/team/hemlal-gurung.html",
+    "width": 952,
+    "height": 952
+  },
+  {
+    "id": "ganga-gurung",
+    "category": "guides",
+    "name": "Ganga Gurung",
+    "role": "Mountain Trekking Guide",
+    "tag": "Dhading Native",
+    "facts": [
+      {
+        "label": "Experience",
+        "value": "8+ Years (30+ EBC, 15+ ABC)"
+      },
+      {
+        "label": "Certifications",
+        "value": "Wilderness First Aid, NATHM"
+      },
+      {
+        "label": "Specialties",
+        "value": "Client Comfort, Pacing Support"
+      },
+      {
+        "label": "Languages",
+        "value": "English, Nepali, Hindi"
+      }
+    ],
+    "quote": "True hospitality in the Himalayas means listening to every trekker's needs.",
+    "bio": "",
+    "note": "",
+    "position": "center 25%",
+    "sourceImage": "https://namastehikingtrek.com/images/team/ganga-gurung.avif",
+    "sourceProfile": "https://namastehikingtrek.com/team/ganga-gurung.html",
+    "width": 268,
+    "height": 268
+  },
+  {
+    "id": "surya-bahadur-kumal",
+    "category": "guides",
+    "name": "Surya Bahadur Kumal",
+    "role": "Adventure Mountain Guide",
+    "tag": "Korean Specialist",
+    "facts": [
+      {
+        "label": "Experience",
+        "value": "8+ Years (20+ EBC, 15+ ABC)"
+      },
+      {
+        "label": "Education",
+        "value": "+2 Education"
+      },
+      {
+        "label": "Specialties",
+        "value": "Korean Clients, Porter Coordination"
+      },
+      {
+        "label": "Languages",
+        "value": "English, Korean, Nepali, Hindi"
+      }
+    ],
+    "quote": "Clear communication across cultures ensures everyone feels respected on the trail.",
+    "bio": "",
+    "note": "",
+    "position": "center 25%",
+    "sourceImage": "https://namastehikingtrek.com/images/team/surya-bahadur-kumal.avif",
+    "sourceProfile": "https://namastehikingtrek.com/team/surya-bahadur-kumal.html",
+    "width": 577,
+    "height": 577
+  },
+  {
+    "id": "suman-gurung",
+    "category": "guides",
+    "name": "Suman Gurung",
+    "role": "Adventure Trekking Guide",
+    "tag": "Remote Route Expert",
+    "facts": [
+      {
+        "label": "Experience",
+        "value": "7 Years (Kanchenjunga, Manaslu)"
+      },
+      {
+        "label": "Certifications",
+        "value": "High-Altitude Safety"
+      },
+      {
+        "label": "Specialties",
+        "value": "Remote Camping, Wild Pass Crossings"
+      },
+      {
+        "label": "Languages",
+        "value": "Nepali, English, Hindi"
+      }
+    ],
+    "quote": "On rugged trails like Kanchenjunga, meticulous preparation is everything.",
+    "bio": "",
+    "note": "",
+    "position": "center 25%",
+    "sourceImage": "https://namastehikingtrek.com/images/team/suman-gurung.avif",
+    "sourceProfile": "https://namastehikingtrek.com/team/suman-gurung.html",
+    "width": 952,
+    "height": 952
+  },
+  {
+    "id": "ram-gurung",
+    "category": "guides",
+    "name": "Ram Gurung",
+    "role": "Mountain Trekking Guide",
+    "tag": "Dhading Native",
+    "facts": [
+      {
+        "label": "Experience",
+        "value": "6+ Years (Everest, Annapurna)"
+      },
+      {
+        "label": "Specialties",
+        "value": "High Alpine Pacing, Safety Checks"
+      },
+      {
+        "label": "Languages",
+        "value": "Nepali, English, Hindi"
+      }
+    ],
+    "quote": "The safety of every guest and porter is our shared responsibility every single day.",
+    "bio": "",
+    "note": "",
+    "position": "center 25%",
+    "sourceImage": "https://namastehikingtrek.com/images/team/ram-gurung.avif",
+    "sourceProfile": "https://namastehikingtrek.com/team/ram-gurung.html",
+    "width": 268,
+    "height": 268
+  },
+  {
+    "id": "jiban-gurung",
+    "category": "support",
+    "name": "Jiban Gurung",
+    "role": "Route Logistics & Guide",
+    "tag": "",
+    "facts": [],
+    "quote": "",
+    "bio": "8 years experience. Specialist in Tibet overland tour logistics, teahouse reservations, and managing porter team rotations across high passes.",
+    "note": "40+ EBC · 30+ ABC · 20+ Mustang",
+    "position": "center 25%",
+    "sourceImage": "https://namastehikingtrek.com/images/team/jiban-gurung.avif",
+    "sourceProfile": "https://namastehikingtrek.com/team/jiban-gurung.html",
+    "width": 1558,
+    "height": 1558
+  },
+  {
+    "id": "kapil-jung-kunwar",
+    "category": "support",
+    "name": "Kapil Jung Kunwar",
+    "role": "Cultural City & Heritage Guide",
+    "tag": "",
+    "facts": [],
+    "quote": "",
+    "bio": "14 years experience. Expert storyteller leading immersions through UNESCO World Heritage sites across Kathmandu, Patan, and Bhaktapur.",
+    "note": "Kathmandu Valley Native · English & Hindi",
+    "position": "center 25%",
+    "sourceImage": "https://namastehikingtrek.com/images/team/kapil-jung-kunwar.avif",
+    "sourceProfile": "https://namastehikingtrek.com/team/kapil-jung-kunwar.html",
+    "width": 268,
+    "height": 268
+  },
+  {
+    "id": "nishan-gurung",
+    "category": "support",
+    "name": "Nishan Gurung",
+    "role": "Field Operations & Gear Logistics",
+    "tag": "",
+    "facts": [],
+    "quote": "",
+    "bio": "5+ years experience. Coordinates medical kit staging, gear dispatch, and mountain flight contingencies for Everest and Annapurna expeditions.",
+    "note": "Trail Operations Crew Leader",
+    "position": "center 25%",
+    "sourceImage": "https://namastehikingtrek.com/images/team/nishan-gurung.avif",
+    "sourceProfile": "https://namastehikingtrek.com/team/nishan-gurung.html",
+    "width": 268,
+    "height": 268
+  }
+]

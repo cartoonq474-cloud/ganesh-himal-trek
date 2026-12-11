@@ -1,0 +1,80 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
+import { getImage } from 'astro:assets';
+import PostHeroImage from '../components/PostHeroImage.astro';
+import BaseLayout from './BaseLayout.astro';
+import HomeIcon from '../components/HomeIcon.astro';
+import PostShare from '../components/PostShare.astro';
+import { blogCategories, blogEntries } from '../data/blog';
+import { getBlogPosts, postHref } from '../lib/blog';
+import { site } from '../data/site';
+import '../styles/blog-post.css';
+
+interface Props { post: CollectionEntry<'blog'>; headings: MarkdownHeading[]; }
+const { post, headings } = Astro.props;
+const data = post.data;
+const photoCredits = [
+  ...(data.heroCredit ? [{ ...data.heroCredit, description: data.heroCaption ?? data.heroAlt, changes: 'Resized and cropped for display.' }] : []),
+  ...data.photoCredits,
+];
+const AuthorTag = data.author?.href || data.author?.bio ? 'a' : 'div';
+const category = blogCategories.find(item => item.id === data.category)!;
+const readingMinutes = Math.max(1, Math.ceil(((post.body ?? '') + data.faqs.map(faq => faq.question + ' ' + faq.answer).join(' ')).split(/\s+/).length / 200));
+const formatDate = (date: Date) => new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(date);
+const toc = headings.filter(heading => heading.depth === 2);
+if (data.faqs.length) toc.push({ depth: 2, slug: 'post-faq', text: 'Frequently asked questions' });
+const otherPosts = (await getBlogPosts()).filter(item => item.id !== post.id);
+const related = data.related.length ? data.related : [
+  ...otherPosts.filter(item => item.data.category === data.category).map(item => ({ title: item.data.title, description: item.data.description, href: postHref(item.id), label: 'From the blog' })),
+  ...blogEntries.filter(item => item.category === data.category),
+].slice(0, 3);
+const canonical = new URL(postHref(post.id), site.url).href;
+const socialImage = await getImage({ src: data.hero, width: 1200, height: 630, fit: 'cover', position: 'center', format: 'jpg', quality: 75 });
+const schema = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: data.title, description: data.description, image: new URL(socialImage.src, site.url).href, mainEntityOfPage: canonical,
+  ...(data.publishedAt && { datePublished: data.publishedAt.toISOString() }), ...(data.updatedAt && { dateModified: data.updatedAt.toISOString() }),
+  ...(data.author && { author: { '@type': data.author.type, name: data.author.name, ...(data.author.href && { url: new URL(data.author.href, site.url).href }) } }), publisher: { '@type': 'Organization', name: site.name, url: site.url } };
+---
+<BaseLayout title={`${data.title} | ${site.name}`} description={data.description} article image={socialImage.src}>
+  <Fragment slot="head">
+    {!data.preview && <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
+    {data.publishedAt && <meta property="article:published_time" content={data.publishedAt.toISOString()} />}
+    {data.updatedAt && <meta property="article:modified_time" content={data.updatedAt.toISOString()} />}
+  </Fragment>
+  <article class="post-page" id="post-top">
+    <div class="post-container">
+      <nav class="post-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span aria-current="page">{data.title}</span></nav>
+      {data.preview && <p class="post-preview-note">Template preview <span>Sample article · ready for your own words and photography</span></p>}
+      <header class="post-header">
+        <a class="post-category" href={`/blog/?category=${data.category}#blog-library-heading`}>{category.title}</a>
+        <h1>{data.title}</h1>
+        <p class="post-deck">{data.description}</p>
+        <div class="post-meta">
+          {data.author ? <AuthorTag class="post-byline" href={data.author.href ?? (data.author.bio ? '#post-author' : undefined)}>{data.author.image && <img src={data.author.image} alt="" width="46" height="46" />}<span><strong>{data.author.name}</strong>{data.author.role && <small>{data.author.role}</small>}</span></AuthorTag> : <span class="post-byline"><span class="post-brand-icon" aria-hidden="true"><HomeIcon name="mountain" /></span><span><strong>{site.name}</strong><small>Trail notes & practical guides</small></span></span>}
+          {data.publishedAt && <span><HomeIcon name="calendar" /> Published <time datetime={data.publishedAt.toISOString()}>{formatDate(data.publishedAt)}</time></span>}
+          {data.updatedAt && <span>Updated <time datetime={data.updatedAt.toISOString()}>{formatDate(data.updatedAt)}</time></span>}
+          <span class="post-read-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>{readingMinutes} min read</span>
+        </div>
+      </header>
+      <figure class="post-hero"><PostHeroImage src={data.hero} alt={data.heroAlt} />{data.heroCaption && !data.heroCredit && <figcaption>{data.heroCaption}</figcaption>}</figure>
+      {data.takeaway && <section class="post-takeaway" aria-labelledby="post-takeaway-title"><div><span class="post-kicker">The short answer</span><h2 id="post-takeaway-title">{data.takeaway.title}</h2></div><p>{data.takeaway.text}</p><div class="post-takeaway-footer"><span>A little local knowledge goes a long way.</span><a href="/contact-us/">Talk to our team</a></div></section>}
+      <div class:list={['post-reading-layout', { 'post-no-toc': !toc.length }]}>
+        {toc.length > 0 && <aside class="post-sidebar" aria-label="Article navigation"><div class="post-sidebar-inner"><details class="post-toc" open><summary>On this page <span>{toc.length} sections</span><span class="post-toc-toggle" aria-hidden="true">⌄</span></summary><nav aria-label="Table of contents">{toc.map(heading => <a href={`#${heading.slug}`} data-toc-link>{heading.text}</a>)}</nav></details><div class="post-sidebar-cta"><HomeIcon name="mountain" /><strong>Your trail. Your pace.</strong><p>Let’s shape a journey around you.</p><a href="/contact-us/">Plan my trek</a></div></div></aside>}
+        <div class="post-main-column">
+          <div class="post-prose" data-post-body><slot /></div>
+          {data.faqs.length > 0 && <section class="post-faq" id="post-faq"><p class="post-kicker">A few more answers</p><h2>Frequently asked questions</h2>{data.faqs.map(faq => <details><summary>{faq.question}<span aria-hidden="true">+</span></summary><p>{faq.answer}</p></details>)}</section>}
+          {data.author?.bio && <section class="post-author" id="post-author" aria-labelledby="post-author-title">{data.author.image ? <img src={data.author.image} alt="" width="80" height="80" loading="lazy" /> : <span class="post-author-mark" aria-hidden="true"><HomeIcon name="mountain" /></span>}<div><span class="post-kicker">About the author</span><h2 id="post-author-title">{data.author.name}</h2>{data.author.role && <span class="post-author-role">{data.author.role}</span>}<p>{data.author.bio}</p>{data.author.href && <a href={data.author.href}>{data.author.type === 'Organization' ? 'Meet our team' : 'Meet the author'} <span aria-hidden="true">→</span></a>}</div></section>}
+          <PostShare title={data.title} url={canonical} />
+          <p class="post-editorial">Have a question about this guide? <a href="/contact-us/">Get in touch</a> · <a href="/editorial-policy/">Our editorial approach</a></p>
+          {photoCredits.length > 0 && <details class="post-photo-credits" id="photo-credits"><summary>Photo credits</summary><ul>{photoCredits.map(credit => <li><p>{credit.description}</p><span><a href={credit.source}>{credit.name}</a> · <a href={credit.licenseUrl}>{credit.license}</a> · {credit.changes}</span></li>)}</ul></details>}
+        </div>
+      </div>
+    </div>
+    {related.length > 0 && <section class="post-related"><div class="post-container"><div class="post-section-heading"><div><p class="post-kicker">Keep exploring</p><h2>A little more inspiration.</h2></div><a href="/blog/">Explore the blog</a></div><div class="post-related-grid">{related.slice(0,3).map(item => <a href={item.href} class="post-related-card"><span class="post-kicker">{item.label ?? category.title}</span><h3>{item.title}</h3><p>{item.description}</p><span class="post-related-link">Read the guide</span></a>)}</div></div></section>}
+    <section class="post-bottom-cta"><div class="post-container"><div><p class="post-kicker">From inspiration to the trail</p><h2>Your next chapter starts here.</h2><p>Bring your ideas. We’ll help you work through the details.</p></div><a class="button" href="/contact-us/">Let’s plan your trek</a></div></section>
+    <a class="post-back-top" href="#post-top" aria-label="Back to article top">↑ <span>Top</span></a>
+  </article>
+</BaseLayout>
+<script>
+  import '../scripts/blog-post';
+</script>

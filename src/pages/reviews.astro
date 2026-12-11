@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ReviewDirectory from '../components/ReviewDirectory.astro';
+import { reviewContent } from '../data/reviews';
+import '../styles/review-directory.css';
+---
+<BaseLayout title="Traveller Reviews — Stories from the Trail | Ganesh Himal Trek" description="Read traveller stories from Google and Tripadvisor. Browse Himalayan trekking reviews by journey or platform, and share your own experience.">
+  <div class="reviews-page">
+    <PageHero title="Traveller reviews" label="Reviews" eyebrow="JOURNEYS REMEMBERED. STORIES SHARED." intro="The mountain views stay with you. So do the people along the way. Explore travellers’ experiences of trekking and travelling across Nepal.">
+      <div class="directory-hero-links"><a class="directory-button" href="#traveller-stories">Read traveller stories <span aria-hidden="true">↓</span></a><a class="text-link" href="#share-experience">Share your experience ↗</a></div>
+    </PageHero>
+    <div class="directory-platforms container" aria-label="Review platforms">
+      {reviewContent.platforms.map(platform => <a class="directory-platform-card" href={platform.profileUrl} target="_blank" rel="noopener noreferrer"><div class="directory-platform-brand"><img src={platform.logo} alt="" width={platform.id === 'google' ? 24 : 30} height={platform.id === 'google' ? 24 : 20} /><strong>{platform.name} reviews</strong><span aria-hidden="true">↗</span></div>{platform.rating !== undefined && platform.count !== undefined ? <><p class="directory-platform-rating"><strong>{platform.rating.toFixed(1)}</strong><span>/ 5 · {platform.count} Google reviews</span></p>{platform.checkedAt && <small>Checked {new Date(platform.checkedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</small>}</> : <><p class="directory-platform-invite">More journeys. More perspectives.</p><small>Read traveller feedback on Tripadvisor</small></>}</a>)}
+    </div>
+    <div id="traveller-stories"><ReviewDirectory /></div>
+    <section class="directory-write" id="share-experience"><div class="container directory-write-inner"><div><p class="directory-kicker">YOUR JOURNEY, IN YOUR WORDS</p><h2>Share your experience</h2><p>Been trekking with us? Open our profile on your preferred platform to leave a review. Your feedback helps the next traveller plan their journey.</p></div><div class="directory-write-links">{reviewContent.platforms.map(platform => <a href={platform.profileUrl} target="_blank" rel="noopener noreferrer"><img src={platform.logo} alt="" width={platform.id === 'google' ? 22 : 28} height={platform.id === 'google' ? 22 : 18} />Visit {platform.name} <span aria-hidden="true">↗</span></a>)}</div></div></section>
+    <section class="directory-planning container"><div><h2>Ready for a story of your own?</h2><p>Tell us what you have in mind. We’ll help you plan your Ganesh Himal journey.</p></div><a class="directory-button" href="/contact-us/">Plan your trek <span aria-hidden="true">→</span></a></section>
+  </div>
+</BaseLayout>

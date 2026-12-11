@@ -1,0 +1,28 @@
+---
+import urlMap from '../data/url-map.json';
+import { site } from '../data/site';
+
+export function getStaticPaths() {
+  return Object.entries(urlMap.redirects).map(([from, destination]) => ({
+    params: { legacy: from.slice(1, -1) },
+    props: { destination },
+  }));
+}
+interface Props { destination: string; }
+const destination = `${import.meta.env.BASE_URL.replace(/\/$/, '')}${Astro.props.destination}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page moved — Ganesh Himal Trek</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href={new URL(destination, site.url)} />
+    <script is:inline define:vars={{ destination }}>
+      window.location.replace(destination + window.location.search + window.location.hash);
+    </script>
+    <meta http-equiv="refresh" content={`0;url=${destination}`} />
+  </head>
+  <body><main><h1>This page has a new address</h1><p><a href={destination}>Continue to the page</a>.</p></main></body>
+</html>

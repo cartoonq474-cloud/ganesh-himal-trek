@@ -1,0 +1,20 @@
+---
+interface Props { sections: string[][]; }
+const { sections } = Astro.props;
+---
+<nav class="home-section-nav" aria-label="On this page"><div class="home-wrap home-section-nav-inner">{sections.map(([id,label]) => <a href={'#'+id}>{label}</a>)}<a href="#inquiry" class="home-section-cta">Plan your trek</a></div></nav>
+<script>
+  const sectionLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.home-section-nav a'));
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        sectionLinks.forEach(link => {
+          if (link.hash === '#' + entry.target.id) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      }
+    }, { rootMargin: '-15% 0px -65% 0px', threshold: 0 });
+    sectionLinks.forEach(link => { const section = document.getElementById(link.hash.slice(1)); if (section) observer.observe(section); });
+  }
+</script>

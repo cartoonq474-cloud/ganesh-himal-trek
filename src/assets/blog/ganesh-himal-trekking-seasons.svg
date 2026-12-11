@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ecf1e9"/><stop offset="1" stop-color="#f8f5eb"/></linearGradient>
+  </defs>
+  <rect width="1600" height="700" fill="url(#sky)"/>
+  <circle cx="1335" cy="142" r="66" fill="#e7b76b" opacity=".7"/>
+  <path d="M720 700 1080 173 1218 350 1340 238 1600 530V700Z" fill="#c7d6cb"/>
+  <path d="m942 375 138-202 138 177-107-68-36 39-35-36Z" fill="#fffdf7"/>
+  <path d="M958 700 1255 412 1410 551 1524 430 1600 496V700Z" fill="#8caa99"/>
+  <path d="M0 650Q320 530 600 625T1080 606 1600 630V700H0Z" fill="#214f43"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="88" y="91" font-size="21" letter-spacing="4" fill="#436154">GANESH HIMAL · SEASONAL GUIDE</text>
+    <text x="84" y="178" font-size="67" font-weight="700" fill="#173e33">Choose your season.</text>
+    <text x="88" y="225" font-size="27" fill="#436154">Match the month to the journey you want.</text>
+    <rect x="88" y="281" width="370" height="198" rx="18" fill="#fffdf8"/>
+    <rect x="478" y="281" width="370" height="198" rx="18" fill="#173e33"/>
+    <circle cx="125" cy="322" r="8" fill="#b76c85"/>
+    <text x="145" y="330" font-size="22" fill="#436154">SPRING</text>
+    <text x="116" y="385" font-size="32" font-weight="700" fill="#173e33">March–April</text>
+    <text x="116" y="434" font-size="23" fill="#436154">Forests and seasonal flowers</text>
+    <circle cx="515" cy="322" r="8" fill="#e7b76b"/>
+    <text x="535" y="330" font-size="22" fill="#d2dfd6">AUTUMN</text>
+    <text x="506" y="385" font-size="32" font-weight="700" fill="#fffdf8">October–November</text>
+    <text x="506" y="434" font-size="23" fill="#d2dfd6">Our first choice for views</text>
+    <text x="88" y="534" font-size="22" fill="#436154">Confirm recent conditions for your exact route.</text>
+  </g>
+</svg>

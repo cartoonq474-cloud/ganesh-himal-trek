@@ -1,0 +1,14 @@
+---
+import { associations } from '../data/associations';
+import '../styles/footer-associations.css';
+---
+<section class="footer-associations" aria-labelledby="footer-associations-heading">
+  <div class="container">
+    <h2 id="footer-associations-heading">We’re associated with</h2>
+    <ul class="footer-association-grid" role="list">
+      {associations.map(association => <li class:list={['footer-association-card', { 'footer-association-card-dark': association.dark }]}>
+        <img src={`/images/associations/logo-${association.logo}.webp`} alt={association.name} width="180" height="60" loading="lazy" decoding="async" />
+      </li>)}
+    </ul>
+  </div>
+</section>

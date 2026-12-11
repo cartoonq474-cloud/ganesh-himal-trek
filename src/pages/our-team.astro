@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import HomeIcon from '../components/HomeIcon.astro';
+import members from '../data/team.json';
+import { site } from '../data/site';
+import '../styles/team.css';
+const groups = [
+  { id: 'leadership', label: 'Expedition leadership', intro: 'Experienced mountain professionals overseeing route planning, guide training and field operations.' },
+  { id: 'guides', label: 'Mountain guides', intro: 'Meet the people bringing local knowledge, thoughtful pacing and personal support to your days on the trail.' },
+  { id: 'support', label: 'Logistics & cultural specialists', intro: 'The people behind the permits, equipment, transport and cultural experiences that bring a journey together.' },
+];
+const welfare = [
+  { icon: 'people', title: '20–25 kg load cap', text: 'Loads are checked and weighed before leaving the trailhead, with strict limits to prevent overloading.' },
+  { icon: 'shield', title: 'Medical & evacuation insurance', text: 'Porter cover includes medical treatment and emergency helicopter evacuation up to 6,000 metres.' },
+  { icon: 'mountain', title: 'Alpine gear & lodging', text: 'Windproof jackets, insulated boots, warm sleeping gear, and paid teahouse beds and meals.' },
+  { icon: 'check', title: 'Fair & direct wages', text: 'Wages above the TAAN minimum are paid directly to porters, without middleman deductions.' },
+];
+const operations = [
+  { icon: 'document', title: 'Permits & TIMS', text: 'Processing for Sagarmatha, Annapurna and restricted-area permits.' },
+  { icon: 'route', title: 'Trip planning', text: 'Pre-trip conversations, personalised packing checks and realistic fitness planning.' },
+  { icon: 'activity', title: 'Flight & transport coordination', text: 'Lukla flight monitoring and overland 4WD arrangements when weather disrupts flights.' },
+  { icon: 'phone', title: '24/7 rescue coordination', text: 'Liaison with insurance providers and helicopter operators for mountain evacuation.' },
+];
+const standards = [
+  { mark: 'NATHM', title: 'Licensed trekking guides', text: 'Guide training and licensing through Nepal’s National Academy of Tourism and Hotel Management.' },
+  { mark: 'WFR', title: 'Wilderness first response', text: 'Training in mountain medical emergencies, altitude illness and hypothermia care.' },
+  { mark: 'NMA', title: 'Alpine mountain rescue', text: 'Rope rescue and alpine evacuation training through the Nepal Mountaineering Association.' },
+  { mark: 'TAAN', title: 'Responsible tourism', text: 'Environmental stewardship, Leave No Trace practices and respect for local trail cultures.' },
+];
+---
+<BaseLayout title="Our Team — Meet the Guides | Ganesh Himal Trek" description="Meet our 14 trekking, leadership and logistics professionals. Explore their experience, languages and specialities, and talk to us about your preferred guide.">
+  <div class="team-page">
+    <PageHero title="Our team. Your trail companions." label="Our Team" eyebrow="LOCAL KNOWLEDGE. PERSONAL CONNECTIONS." intro="Get to know the mountain guides, expedition leaders and support specialists behind your journey. We work with our partner, Namaste Hiking Trek, to bring experience and local knowledge to every stage of your trek.">
+      <div class="team-hero-bottom"><p><strong>14 people.</strong> One shared love of Nepal’s mountains.</p><a class="button" href="/contact-us/">Meet your trek-planning team <span aria-hidden="true">→</span></a></div>
+    </PageHero>
+    <nav class="team-directory-nav container" aria-label="Team categories">{groups.map(group => <a href={'#' + group.id}>{group.label}<span>{members.filter(member => member.category === group.id).length}</span></a>)}</nav>
+    {groups.map(group => <section id={group.id} class="team-directory-section container" aria-labelledby={group.id + '-heading'}>
+      <div class="team-section-heading"><div><p class="eyebrow">THE PEOPLE BEHIND YOUR JOURNEY</p><h2 id={group.id + '-heading'}>{group.label}</h2></div><p>{group.intro}</p></div>
+      <div class:list={['team-grid', { 'team-grid-support': group.id === 'support' }]}>
+        {members.filter(member => member.category === group.id).map(member => <article class="team-card" id={member.id}>
+          <div class="team-photo"><img src={'/images/team/' + member.id + '.avif'} alt={member.name} width={member.width} height={member.height} loading="lazy" decoding="async" />{member.tag && <span>{member.tag}</span>}</div>
+          <div class="team-card-body"><h3>{member.name}</h3><p class="team-role">{member.role}</p>
+            {member.bio && <p class="team-bio">{member.bio}</p>}
+            {member.note && <p class="team-note">{member.note}</p>}
+            {member.facts.length > 0 && <><dl class="team-facts">{member.facts.filter(fact => fact.label === 'Experience' || fact.label === 'Languages').map(fact => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl><details class="team-profile-details"><summary>More about {member.name.split(' ')[0]} <span aria-hidden="true">+</span></summary><dl class="team-facts">{member.facts.filter(fact => fact.label !== 'Experience' && fact.label !== 'Languages').map(fact => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl>{member.quote && <blockquote>“{member.quote}”</blockquote>}</details></>}
+            <a class="team-enquire" href={'/contact-us/?guide=' + member.id + '#trip-planner'}>Enquire about {member.name.split(' ')[0]} <span aria-hidden="true">→</span></a>
+          </div>
+        </article>)}
+      </div>
+    </section>)}
+    <section class="team-welfare"><div class="container"><div class="team-section-heading"><div><p class="eyebrow">CARE FOR THE WHOLE CREW</p><h2>Our field support crew & porters</h2></div><p>Porters and assistant crew are at the heart of every Himalayan journey. Their welfare is part of how we prepare and operate on the trail.</p></div><div class="team-feature-grid">{welfare.map(item => <article><HomeIcon name={item.icon} /><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div></section>
+    <section class="team-directory-section container"><div class="team-section-heading"><div><p class="eyebrow">BEHIND THE SCENES</p><h2>Support at every stage</h2></div><p>From the first planning conversation to transport changes on the ground, our operations team keeps the details connected.</p></div><div class="team-feature-grid team-operations">{operations.map(item => <article><HomeIcon name={item.icon} /><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></section>
+    <section class="team-standards"><div class="container"><div class="team-section-heading"><div><p class="eyebrow">TRAINING & PREPARATION</p><h2>Guide certifications & safety standards</h2></div><p>Individual qualifications are listed in the profiles above. These training areas support the team’s work in the mountains.</p></div><div class="team-feature-grid">{standards.map(item => <article><span class="team-standard-mark">{item.mark}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div></section>
+    <section class="team-closing container"><div><p class="eyebrow">A GOOD JOURNEY STARTS WITH A CONVERSATION</p><h2>Have a particular guide in mind?</h2><p>Tell us your preferred guide, dates and route. We’ll discuss availability and help find the right fit for your trek.</p></div><div class="team-closing-actions"><a class="button" href="/contact-us/">Plan with our team →</a><a class="text-link" href={site.whatsapp} target="_blank" rel="noopener noreferrer">Talk to us on WhatsApp</a></div></section>
+  </div>
+</BaseLayout>

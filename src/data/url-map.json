@@ -1,0 +1,24 @@
+{
+  "pages": [
+    "/",
+    "/trekking-routes/",
+    "/ruby-valley-trek/",
+    "/trekking-permits/",
+    "/about-us/",
+    "/our-team/",
+    "/reviews/",
+    "/blog/",
+    "/how-it-works/",
+    "/contact-us/",
+    "/editorial-policy/",
+    "/privacy-policy/"
+  ],
+  "redirects": {
+    "/routes/": "/trekking-routes/",
+    "/routes/ruby-valley/": "/ruby-valley-trek/",
+    "/plan/permits/": "/trekking-permits/",
+    "/about/": "/about-us/",
+    "/inquire/": "/contact-us/",
+    "/privacy/": "/privacy-policy/"
+  }
+}

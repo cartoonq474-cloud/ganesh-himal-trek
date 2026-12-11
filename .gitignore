@@ -1,0 +1,9 @@
+node_modules/
+.deps-in-use/
+dist/
+.astro/
+.qa/
+.sites-runtime/
+.env
+.env.*
+!.env.example

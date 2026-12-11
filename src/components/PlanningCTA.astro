@@ -1,0 +1,5 @@
+---
+interface Props { title?: string; text?: string; route?: string; }
+const { title='A route starts with a conversation.', text='Tell us your dates, available days and what you want from the journey. We’ll help you work through the details.',route }=Astro.props;
+---
+<section class="planning-cta"><div class="container cta-inner"><div><p class="eyebrow">YOUR NEXT STEP</p><h2>{title}</h2><p>{text}</p></div><a class="button" href={route ? '/contact-us/?route='+encodeURIComponent(route) : '/contact-us/'}>Plan your trek</a></div></section>

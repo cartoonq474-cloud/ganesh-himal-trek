@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import PlanningCTA from '../../components/PlanningCTA.astro';
+const steps=[
+ {title:'Tell us what matters to you.',text:'Share your travel dates or month, group size, available days and the route or experience that interests you. Not sure yet? Tell us what you enjoy about walking and travel.',note:'You don’t need a finished itinerary to get in touch.'},
+ {title:'Work through the route together.',text:'Our team replies to discuss the approach, daily stages, walking pace, overnight arrangements and transport. This is also the time to raise comfort preferences or particular requirements.',note:'We’ll clarify feasibility before treating an idea as a plan.'},
+ {title:'Review your written proposal.',text:'Check the total trip length, day-by-day route, accommodation, guiding, transport and itemized inclusions. Ask about anything that is unclear or missing before agreeing.',note:'An inquiry is not a booking, and an illustrative route is not a confirmed itinerary.'},
+ {title:'Confirm the details before committing.',text:'Review the applicable payment, cancellation and change terms supplied with your proposal. Agree the next steps with our team and keep your written confirmation.',note:'There is no online checkout or payment collection on this website.'}
+];
+---
+<BaseLayout title="How Trek Planning Works — Ganesh Himal Trek" description="From your first inquiry to reviewing a trek proposal: how we discuss routes, overnight arrangements, inclusions and confirmation.">
+<PageHero title="From a first idea to a clear plan." label="How it works" eyebrow="PERSONAL TREK PLANNING" intro="Start with a conversation. Work through the details together. Decide when you understand the journey and the arrangements." />
+<section class="section container process-page">{steps.map((step,index)=><article><span class="step-number">0{index+1}</span><div><h2>{step.title}</h2><p>{step.text}</p><p class="step-note">{step.note}</p></div></article>)}</section>
+<section class="section section-tint"><div class="container editorial-grid"><div><p class="eyebrow">BEFORE YOU SAY YES</p><h2>Keep these details<br />in writing.</h2></div><div class="prose"><ul class="check-list"><li>Exact route, start and finish points, and daily stages</li><li>Walking days versus total days, including transfers</li><li>Overnight type and meal arrangements</li><li>Guide, porter and transport inclusions</li><li>Permits, entry charges and anything payable separately</li><li>Payment, cancellation and itinerary-change terms</li></ul><p>Use our <a href="/trekking-permits/">permits and guides page</a> as a starting point for document questions. Any special arrangements need to be agreed for your particular trip.</p></div></div></section>
+<PlanningCTA title="You don’t need all the answers yet." text="A travel month, a few interests or a question is enough to start. Our team will help you work out the next step." />
+</BaseLayout>

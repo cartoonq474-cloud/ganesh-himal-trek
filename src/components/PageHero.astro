@@ -1,0 +1,8 @@
+---
+interface Props { title: string; intro: string; eyebrow?: string; parent?: { label: string; href: string }; label?: string; }
+const {title,intro,eyebrow='GANESH HIMAL TREK',parent,label=title}=Astro.props;
+---
+<section class="page-hero"><div class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a>{parent && <><span aria-hidden="true">/</span><a href={parent.href}>{parent.label}</a></>}<span aria-hidden="true">/</span><span aria-current="page">{label}</span></nav>
+  <p class="eyebrow">{eyebrow}</p><h1>{title}</h1><p class="page-intro">{intro}</p><slot />
+</div></section>

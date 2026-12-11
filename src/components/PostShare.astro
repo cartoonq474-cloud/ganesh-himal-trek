@@ -1,0 +1,27 @@
+---
+interface Props { title: string; url: string; }
+const { title, url } = Astro.props;
+const encodedUrl = encodeURIComponent(url);
+const shareText = encodeURIComponent(`${title} ${url}`);
+const links = [
+  { name: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`, icon: 'facebook' },
+  { name: 'X', href: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodeURIComponent(title)}`, icon: 'x' },
+  { name: 'WhatsApp', href: `https://wa.me/?text=${shareText}`, icon: 'whatsapp' },
+  { name: 'Email', href: `mailto:?subject=${encodeURIComponent(title)}&body=${shareText}`, icon: 'email' },
+];
+---
+<section class="post-share" aria-labelledby="post-share-title">
+  <div class="post-share-heading"><h2 id="post-share-title">Share this guide</h2><p>Planning with someone? Send them this article.</p></div>
+  <div class="post-share-actions">
+    {links.map(link => <a href={link.href} class={`post-share-${link.icon}`} target={link.icon === 'email' ? undefined : '_blank'} rel={link.icon === 'email' ? undefined : 'noopener noreferrer'} aria-label={`Share this guide ${link.icon === 'email' ? 'by email' : `on ${link.name}`}`}>
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+        {link.icon === 'facebook' && <path d="M14 22v-9h3l.5-4H14V7c0-1.2.4-2 2-2h2V1.4A24 24 0 0 0 15 1c-3 0-5 1.8-5 5v3H7v4h3v9z" />}
+        {link.icon === 'x' && <path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-7.5L5.2 22H2l8.3-9.5L1 2h6.5l4.4 6.7L18.9 2ZM17.8 20h1.7L6.6 4H4.8z" />}
+        {link.icon === 'whatsapp' && <><path fill="none" stroke="currentColor" stroke-width="1.8" d="M21 11.5a9 9 0 0 1-13.4 7.8L3 21l1.6-4.6A9 9 0 1 1 21 11.5Z"/><path d="m8.3 6.6 1.6 2.7-1.1 1.2a9.2 9.2 0 0 0 4.4 4.1l1.2-1.4 2.9 1.5c-.3 2-1.5 2.6-3 2.2-4.7-1.1-8-4.6-8.4-7.5-.2-1.3.6-2.5 2.4-2.8Z"/></>}
+        {link.icon === 'email' && <g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></g>}
+      </svg><span>{link.name}</span>
+    </a>)}
+    <button type="button" data-copy-post hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V3H3v13h5"/></svg><span>Copy link</span></button>
+  </div>
+  <span class="post-copy-status" role="status" aria-live="polite"></span>
+</section>

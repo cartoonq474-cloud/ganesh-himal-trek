@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeIcon from '../components/HomeIcon.astro';
+import TripSectionNav from '../components/TripSectionNav.astro';
+import TravellerReviews from '../components/TravellerReviews.astro';
+import { hasReviews } from '../data/reviews';
+import TrekItinerary from '../components/TrekItinerary.astro';
+import TripPriceCard from '../components/TripPriceCard.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { rubyValleyTrek as trek, rubyValleyDays, rubyQuestions } from '../data/ruby-valley-trek';
+import { homeImages as photos } from '../data/home-images';
+import { site } from '../data/site';
+import '../styles/home.css';
+import '../styles/itinerary.css';
+import '../styles/ruby-valley.css';
+const sections = [['overview','Overview'],['itinerary','Itinerary'],['cost','Cost'],['inclusions','Inclusions'],...(hasReviews ? [['reviews','Reviews']] : []),['planning','Trip planning'],['faqs','FAQs'],['gallery','Gallery']];
+const facts = [
+  ['clock','Duration','7 days','Road journeys + trekking'],
+  ['route','Start & finish','Kathmandu','International travel is separate'],
+  ['mountain','Highest point','Approx. 3,842 m','Pangsang Pass · Day 4'],
+  ['activity','Walking days','5 days','Includes two shorter village stages'],
+  ['home','Accommodation','6 nights on the route','Local lodge / homestay plan'],
+  ['cup','Planned meals','Local meals on trek','Final inclusions in your proposal'],
+  ['people','Your group','Private trip planning','Discuss your dates and pace'],
+  ['chat','Trip price','Request a quote','Tailored to your arrangements'],
+];
+const highlights = [
+  ['mountain','A mountain-pass perspective','Cross Pangsang Pass, the high point of this route, before descending toward Tipling.'],
+  ['home','A journey between villages','Spend time in Gatlang and Chalish, with overnight stops that keep village life at the centre of the journey.'],
+  ['leaf','Changing landscapes','Walk from cultivated hillsides into forest and open mountain terrain, then return to the valley below.'],
+  ['route','A week with its own rhythm','Balance the longer Somdang and pass-crossing days with a shorter walk and quieter afternoon in Chalish.'],
+];
+const reasons = [
+  ['mountain','A focus on Ganesh Himal','Explore Ruby Valley with a platform dedicated to the Ganesh Himal region, from village journeys to longer base-camp routes.'],
+  ['chat','A direct conversation','Reach our team through the dedicated Ganesh Himal Trek email or WhatsApp to discuss your questions and travel plans.'],
+  ['route','Know the route before you go','Work through the walking stages, Pangsang Pass crossing and road connections with us before agreeing your itinerary.'],
+  ['document','A clear written quotation','Review your itinerary, accommodation, support arrangements, inclusions and costs together in one proposal.'],
+  ['people','A plan shaped around your group','Tell us your dates, walking experience and preferred pace so we can discuss adjustments to the seven-day journey.'],
+  ['home','Thoughtful village stays','Discuss local lodges and homestays in advance, with time to understand the facilities and the places where you will stay.'],
+];
+const routeStops = ['Kathmandu','Syabrubesi','Gatlang','Somdang','Pangsang Pass','Tipling','Chalish Gaon','Borang','Dhading Besi','Kathmandu'];
+const included = ['Six nights of local lodge or homestay accommodation, with facilities confirmed by stop','Road transfers: Kathmandu to Syabrubesi and the return via Borang and Dhading Besi','Planned meals: seven breakfasts, seven lunches and six dinners','Guide, porter arrangements and agreed luggage allowance','Permits, applicable charges and the support services listed in your quotation'];
+const extras = ['International flights, visa and personal travel documents','Kathmandu accommodation and meals outside the agreed trek programme','Travel insurance, personal equipment and clothing','Drinks, snacks, charging, showers and other personal purchases','Optional activities, transport upgrades, tips and costs of itinerary changes'];
+const packing = [
+  ['Clothing & weather layers','Walking layers, a warm layer, waterproof jacket and trousers, sun hat and warm hat. Adjust your kit to the agreed season.'],
+  ['Footwear & daypack','Broken-in walking footwear, spare socks, a comfortable daypack and a rain cover. Discuss the carrying arrangements before packing.'],
+  ['Trail essentials','Water bottles and agreed treatment method, headtorch, sun protection, personal toiletries and any personal medication.'],
+  ['Documents & overnight comfort','Required travel documents, insurance details and the sleeping equipment recommended for your confirmed overnight facilities.'],
+];
+const gallery = [photos.village, photos.walking, photos.panorama, photos.river, photos.arch, photos.trail];
+---
+<BaseLayout homepage title="Ruby Valley Trek — 7-Day Itinerary & Trip Planning" description="Explore a seven-day Ruby Valley Trek through Gatlang, Somdang, Pangsang Pass and Chalish. See the daily itinerary, stays and planning details, then request a quote.">
+  <section class="home-hero ruby-hero" aria-labelledby="hero-title">
+    <Image src={photos.walking.src} alt={photos.walking.alt} widths={[640,960,1440,1920]} sizes="100vw" width={1920} format="webp" quality={82} loading="eager" fetchpriority="high" class="home-hero-image" />
+    <div class="home-hero-shade" aria-hidden="true"></div>
+    <div class="home-wrap home-hero-content">
+      <nav class="ruby-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Ruby Valley Trek</span></nav>
+      <p class="home-eyebrow">Ganesh Himal region · Nepal</p>
+      <h1 id="hero-title">Ruby Valley Trek</h1>
+      <p class="home-hero-lead">Seven days. A closer look at village Nepal.</p>
+      <p class="home-hero-description">Follow forest paths, cross Pangsang Pass and slow down in the villages of Ruby Valley. A journey shaped by the places between the peaks.</p>
+      <div class="home-actions"><a class="home-button" href="#itinerary">Explore the 7-day itinerary</a><a class="home-button home-button-glass" href="/contact-us/?route=ruby-valley">Plan a Ruby Valley trek</a></div>
+      <ul class="home-hero-points"><li><HomeIcon name="check" />Kathmandu to Kathmandu</li><li><HomeIcon name="check" />Village stays</li><li><HomeIcon name="check" />Personal trip planning</li></ul>
+    </div>
+    <p class="home-photo-label">Preview photography · Temporary Everest-region images, not Ruby Valley</p>
+  </section>
+  <div class="home-wrap home-facts" aria-label="Ruby Valley trek at a glance">{facts.map(([icon,label,value,note])=><div class="home-fact"><span class="home-icon-box"><HomeIcon name={icon} /></span><div><span class="home-fact-label">{label}</span><strong>{value}</strong><small>{note}</small></div></div>)}</div>
+  <TripSectionNav sections={sections} />
+  <div class="home-trip-shell"><div class="home-wrap home-trip-grid"><div class="home-trip-main">
+    <section id="overview" class="home-trip-overview"><div class="home-reading">
+      <p class="home-eyebrow">The valley is the experience</p><h2>Mountain trails. <br />Village connections.</h2>
+      <p class="home-lead">A trek for travellers who want to notice the life along the trail, not only the view at the top.</p>
+      <p>Ruby Valley brings together the mountain crossing at Pangsang and a chain of village stops in the Ganesh Himal region. The proposed seven-day journey begins by road from Kathmandu, continues on foot through Gatlang and Somdang, then drops toward Tipling and Chalish.</p>
+      <p>The contrast is part of its appeal: longer walking days through forest and mountain terrain, followed by a shorter stage with time to settle into village surroundings. Local lodges or homestays form the overnight plan, with each stay and its facilities checked for your dates.</p>
+      <p>This is a village-focused trek, distinct from our longer Ganesh Himal Base Camp itinerary. The seven days include the approach and return drives; your international travel and Kathmandu stays before and after the trek are arranged separately.</p>
+      <div class="ruby-highlights">{highlights.map(([icon,title,text])=><article><HomeIcon name={icon} /><h3>{title}</h3><p>{text}</p></article>)}</div>
+      <div class="ruby-planning-note"><HomeIcon name="document" /><p><strong>A proposed route, ready to personalise.</strong> This itinerary is a planning starting point. We confirm transport, overnight facilities, route conditions and inclusions in your written proposal.</p></div>
+    </div></section>
+    <TrekItinerary days={rubyValleyDays} name={trek.name} route={trek.route} durationLabel="Kathmandu to Kathmandu" intro="From Syabrubesi through Gatlang and Somdang, across Pangsang Pass and into the villages of Ruby Valley." />
+  </div><TripPriceCard name={trek.name} days={trek.days} route={trek.route} priceLabel={null} badge="7-day village journey" benefits={['7-day Kathmandu-to-Kathmandu route','Six planned nights in local stays','Pangsang Pass & village walking','A written quotation for your group']} /></div></div>
+  <section id="cost" class="home-section home-wrap">
+    <div class="home-heading"><p class="home-eyebrow">Your trip, clearly priced</p><h2>Ruby Valley Trek cost</h2><p>Tell us your dates and group size for a personal quotation. We’ll agree what is included before you make a commitment.</p></div>
+    <div class="home-cost-grid"><div class="home-cost-table"><div class="home-cost-table-heading"><h3>What goes into your quotation</h3><span>Confirm before booking</span></div><dl>{[['Road travel','Local transport or a private vehicle, with pickup points and road connections agreed'],['Overnight stays','Six nights on the route; confirm rooms, facilities and any alternative arrangements'],['Meals & support','The meal plan, guide, porter support and luggage arrangements'],['Documents & fees','The requirements and charges that apply to your actual route'],['Extra time','Kathmandu stays, additional walking days or other requested changes']].map(([label,text])=><div><dt>{label}</dt><dd>{text}</dd></div>)}</dl><p>Your proposal sets out the total, currency, inclusions, exclusions and payment terms.</p></div><aside class="home-cost-note"><span class="home-icon-box"><HomeIcon name="chat" /></span><h3>Let’s work out your trip.</h3><p>Share your travel window, the number of people and any preferences for road travel or accommodation.</p><a class="home-button" href="#inquiry">Request my Ruby Valley quote</a><p class="home-small-note">No payment is taken and no departure is confirmed on this page.</p></aside></div>
+  </section>
+  <section id="inclusions" class="home-section home-tint"><div class="home-wrap"><div class="home-heading"><p class="home-eyebrow">The details matter</p><h2>What to include in your plan</h2><p>These are the proposed arrangements and costs to discuss—not a confirmed package contract. Your written quotation is the final reference.</p></div><div class="home-inclusion-grid"><article class="home-check-panel"><h3><HomeIcon name="check" />Proposed trek arrangements</h3><ul>{included.map(item=><li>{item}</li>)}</ul></article><article class="home-check-panel home-check-panel-rust"><h3><HomeIcon name="document" />Budget for separately</h3><ul>{extras.map(item=><li>{item}</li>)}</ul></article></div></div></section>
+  <TravellerReviews />
+  <section id="why-us" class="home-section home-wrap" aria-labelledby="why-us-title">
+    <div class="home-heading home-heading-center">
+      <p class="home-eyebrow">Thoughtful planning, from the start</p>
+      <h2 id="why-us-title">Why plan your trek with us?</h2>
+      <p>A personal conversation and a clear plan for your Ruby Valley journey.</p>
+    </div>
+    <div class="home-reasons">{reasons.map(([icon,title,text])=><article><span class="home-icon-box"><HomeIcon name={icon} /></span><h3>{title}</h3><p>{text}</p></article>)}</div>
+  </section>
+  <section id="planning" class="home-section home-wrap">
+    <div class="home-heading"><p class="home-eyebrow">Before you set out</p><h2>Plan the whole journey</h2><p>Leave space around the walking days for the road journeys, a briefing and any onward travel.</p></div>
+    <div class="ruby-route-outline" id="route-outline"><h3>The route at a glance</h3><ol>{routeStops.map(stop=><li>{stop}</li>)}</ol><p>A sequence of stops, not a navigation map. Day 4 crosses Pangsang Pass; day 6 combines walking and a road transfer.</p></div>
+    <div class="ruby-planning-grid">
+      <article><span class="home-icon-box"><HomeIcon name="calendar" /></span><h3>Dates, not a departure calendar</h3><p>Send your preferred travel dates and any fixed flights. We’ll check the route, transport and overnight arrangements before confirming a schedule.</p></article>
+      <article><span class="home-icon-box"><HomeIcon name="mountain" /></span><h3>Give the pass its own attention</h3><p>The highest point is approximately 3,842 m, followed by a descent to Tipling. Discuss your recent walking experience and ask for the daily ascent, descent and timing.</p></article>
+      <article><span class="home-icon-box"><HomeIcon name="home" /></span><h3>Understand the overnight stays</h3><p>Local facilities can differ between stops. Ask about beds, bathrooms, charging and meals, and confirm alternatives where accommodation is limited.</p></article>
+      <article><span class="home-icon-box"><HomeIcon name="shield" /></span><h3>Confirm route requirements</h3><p>Ask which documents and guide arrangements apply to the agreed route, and which charges your quote covers. <a class="home-text-link" href="/trekking-permits/">Read the permits guide</a></p></article>
+    </div>
+    <div class="ruby-packing"><div class="home-heading"><p class="home-eyebrow">Pack with a purpose</p><h2>A practical starting checklist</h2><p>Confirm your final equipment list with the team for your dates, overnight facilities and carrying arrangements.</p></div><div class="ruby-pack-grid">{packing.map(([title,text])=><article><h3>{title}</h3><p>{text}</p></article>)}</div></div>
+    <div class="home-cta-strip"><div><h3>Travel with respect for the valley.</h3><p>Ask before taking portraits, follow local guidance at sacred places, carry out your litter and keep wildlife at a distance.</p></div><a href="/contact-us/?route=ruby-valley" class="home-button home-button-white">Discuss my journey</a></div>
+  </section>
+  <section id="faqs" class="home-section home-tint"><div class="home-wrap"><div class="home-heading home-heading-center"><p class="home-eyebrow">A few useful answers</p><h2>Your Ruby Valley questions</h2><p>Understand the itinerary before choosing your dates.</p></div><div class="home-faq-list">{rubyQuestions.map(([question,answer])=><details><summary>{question}<span class="home-plus" aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></div></section>
+  <section id="gallery" class="home-section home-wrap"><div class="home-heading-row"><div class="home-heading"><p class="home-eyebrow">Room for the real photographs</p><h2>A glimpse of the trail</h2><p>These supplied Everest-region photographs are temporary layout images. Ruby Valley photography will replace them before launch.</p></div><span class="home-pill">Preview gallery</span></div><div class="home-gallery">{gallery.map(photo=><figure><Image src={photo.src} alt={photo.alt} widths={[480,800]} sizes="(max-width: 640px) 45vw, 30vw" width={800} format="webp" loading="lazy" /></figure>)}</div></section>
+  <section id="inquiry" class="home-section home-tint"><div class="home-wrap home-inquiry-grid"><div class="home-inquiry-copy"><p class="home-eyebrow">Begin with a conversation</p><h2>Make Ruby Valley<br />your next journey.</h2><p class="home-lead">Seven days to explore. A plan shaped around you.</p><p>Share your dates, group size and walking experience. We’ll help you work through the itinerary and prepare a clear quotation.</p><div class="home-inquiry-contacts"><a href={site.whatsapp} target="_blank" rel="noopener noreferrer"><span class="home-icon-box"><HomeIcon name="chat" /></span><span>WhatsApp<strong>{site.phone}</strong></span></a><a href={'mailto:'+site.email}><span class="home-icon-box"><HomeIcon name="mail" /></span><span>Email our team<strong>{site.email}</strong></span></a></div><p class="home-inquiry-note">The planner creates a WhatsApp draft only. Nothing is sent automatically; email-form delivery will be connected later.</p><a href="/#itinerary" class="home-text-link">Looking for the 18-day base-camp trek?</a></div><InquiryForm defaultRoute="ruby-valley" /></div></section>
+</BaseLayout>

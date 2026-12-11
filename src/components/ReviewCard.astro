@@ -1,0 +1,17 @@
+---
+import type { TravellerReview } from '../data/reviews';
+import { reviewContent } from '../data/reviews';
+interface Props { review: TravellerReview; light?: boolean; }
+const { review, light = false } = Astro.props;
+const initials = review.name.split(' ').map(word => word[0]).slice(0, 2).join('').toUpperCase();
+const platform = reviewContent.platforms.find(platform => platform.name === review.source);
+---
+<article class:list={['review-card', { 'review-card-light': light }]}>
+  <div class="review-card-top">
+    {review.date && <time datetime={review.date}>{new Date(review.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</time>}
+    {platform && <span class="review-source-mark"><img src={platform.logo} alt={`${review.source} review`} width={platform.id === 'google' ? 22 : 26} height={platform.id === 'google' ? 22 : 17} loading="lazy" decoding="async" /></span>}
+  </div>
+  <h3>{review.title}</h3>
+  <p class="review-excerpt">{review.excerpt}</p>
+  <footer class="review-author"><span class="review-avatar" aria-hidden="true">{initials}</span><div><strong>{review.name}</strong><span>{review.trip}</span><a href={review.sourceUrl} target="_blank" rel="noopener noreferrer">{review.source === 'Google' ? 'View Google reviews' : 'Read original review'} ↗</a></div></footer>
+</article>

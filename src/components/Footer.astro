@@ -1,0 +1,17 @@
+---
+import Logo from './Logo.astro';
+import FooterAssociations from './FooterAssociations.astro';
+import { site } from '../data/site';
+---
+<footer class="site-footer site-footer-with-associations">
+  <FooterAssociations />
+  <div class="footer-main">
+  <div class="container footer-grid">
+    <div class="footer-brand"><Logo footer /><p>A dedicated guide to the trails, villages and possibilities of Ganesh Himal.</p><span class="association">Associated with Namaste Hiking Trek</span></div>
+    <div><h2>Explore the region</h2><a href="/trekking-routes/">Compare trekking routes</a><a href="/ruby-valley-trek/">Ruby Valley Trek</a><a href="/trekking-permits/">Permits & guides</a><a href="/how-it-works/">How planning works</a></div>
+    <div><h2>Get to know us</h2><a href="/about-us/">About Ganesh Himal Trek</a><a href="/our-team/">Our Team</a><a href="/reviews/">Traveller reviews</a><a href="/blog/">Blog & trekking guides</a><a href="/editorial-policy/">Our editorial approach</a><a href={site.legalUrl} target="_blank" rel="noopener noreferrer">Namaste’s legal documents</a><a href="/contact-us/">Contact our team</a></div>
+    <div class="footer-contact"><h2>Let’s talk about your trek</h2><a href={'mailto:' + site.email}>{site.email}</a><a href={site.whatsapp} target="_blank" rel="noopener noreferrer">{site.phone}</a><p>Nepal · English-language trip planning</p></div>
+  </div>
+  <div class="container footer-bottom"><span>© {new Date().getFullYear()} Ganesh Himal Trek</span><div><a href="/privacy-policy/">Privacy</a><a href="/editorial-policy/">Editorial policy</a></div></div>
+  </div>
+</footer>

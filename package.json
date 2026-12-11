@@ -1,0 +1,23 @@
+{
+  "name": "ganesh-himal-trek",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "check": "astro check",
+    "build": "astro build",
+    "build:pages": "astro build --base /ganesh-himal-trek --site https://cartoonq474-cloud.github.io && node scripts/prepare-github-pages.mjs && node scripts/verify-github-pages.mjs",
+    "preview": "astro preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@astrojs/check": "latest",
+    "@tailwindcss/vite": "latest",
+    "astro": "latest",
+    "tailwindcss": "latest",
+    "typescript": "latest"
+  },
+  "devDependencies": {
+    "parse5": "8.0.0"
+  }
+}

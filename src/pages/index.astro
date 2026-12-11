@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeIcon from '../components/HomeIcon.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import TrekItinerary from '../components/TrekItinerary.astro';
+import TripPriceCard from '../components/TripPriceCard.astro';
+import TripSectionNav from '../components/TripSectionNav.astro';
+import TravellerReviews from '../components/TravellerReviews.astro';
+import { hasReviews } from '../data/reviews';
+import { baseCampTrek } from '../data/base-camp-trek';
+import { site } from '../data/site';
+import { homeImages as photos } from '../data/home-images';
+import '../styles/home.css';
+import '../styles/itinerary.css';
+
+const facts = [
+  { icon: 'mountain', label: 'Destination', value: 'Ganesh Himal', note: 'Nepal · Ruby Valley & beyond' },
+  { icon: 'clock', label: 'Featured trek', value: baseCampTrek.days + ' days', note: 'Base camp · Kathmandu to Kathmandu' },
+  { icon: 'route', label: 'Trek style', value: 'Villages & mountain trails', note: 'Choose the journey that fits' },
+  { icon: 'calendar', label: 'Travel dates', value: 'Plan around your window', note: 'Discuss the season with our team' },
+  { icon: 'people', label: 'Your group', value: 'Private trip planning', note: 'Solo enquiries, friends & families' },
+  { icon: 'home', label: 'Overnight stays', value: 'Hotels, camps & lodge', note: 'See the day-by-day base-camp plan' },
+  { icon: 'shield', label: 'Guides & permits', value: 'Know before you go', note: 'Read the route-specific guidance', href: '/trekking-permits/' },
+  { icon: 'chat', label: 'Base-camp trek from', value: 'USD ' + baseCampTrek.priceLabel, note: 'Per person · Confirm your final quote', href: '#cost' },
+];
+const sections = [['overview','Overview'],['itinerary','Itinerary'],['cost','Cost'],['inclusions','Inclusions'],...(hasReviews ? [['reviews','Reviews']] : []),['trekking-routes','Routes'],['faqs','FAQs'],['gallery','Gallery']];
+const questions = [
+  ['Is Ganesh Himal Trek one fixed itinerary?', 'The region offers different journeys. The featured itinerary on this page is our 18-day Ganesh Himal Base Camp Trek, while the separate Ruby Valley guide describes a village-focused route. Choose the experience first, then confirm its arrangements.'],
+  ['How many days should I allow?', 'This base-camp itinerary covers 18 days from arrival in Kathmandu to final departure, including sightseeing, transfers, trekking, a base-camp exploration day and a free day in Kathmandu. Other routes may have different durations.'],
+  ['How difficult is the trek?', 'Difficulty depends on the actual route, daily ascent and descent, sleeping altitude and your experience. A village-focused journey can still have demanding mountain days. Ask for a stage-by-stage description before deciding if the proposed route suits you.'],
+  ['What does the Ganesh Himal trek cost?', 'The featured 18-day Ganesh Himal Base Camp Trek starts from USD $1,455 per person. Your final quotation confirms the price for your dates and group, along with inclusions, exclusions and applicable terms. Other route options are quoted separately.'],
+  ['Will I stay in homestays or tents?', 'This 18-day itinerary uses hotels in Kathmandu, camps on the trekking stages from Gatlang through Darkha, and a tea house or lodge at Khahare Bazaar. Confirm the facilities, camping support and every overnight arrangement in your proposal.'],
+  ['Can I plan a private or custom trek?', 'Yes. Share your travel window, group size, walking experience and interests. We will discuss which arrangements can be offered before preparing your proposal.'],
+  ['How do I start planning?', 'Use the planner below to prepare a WhatsApp message, or contact us directly by email or WhatsApp. Our team will discuss the route and your questions. An inquiry is not a booking or payment.'],
+];
+const routeCards = [
+  { title: 'Ruby Valley Trek', tag: '7-day village journey', image: photos.village, description: 'Cross Pangsang Pass and explore the village trails through Gatlang, Somdang, Tipling and Chalish.', detail: '7 days · Kathmandu to Kathmandu', href: '/ruby-valley-trek/', action: 'Explore Ruby Valley' },
+  { title: 'Ganesh Himal Base Camp Trek', tag: '18-day camping journey', image: photos.panorama, description: 'Follow the full journey from Gatlang and Pangsang to the camps around Kalo Seto Kunda.', detail: '18 days · Kathmandu to Kathmandu', href: '#itinerary', action: 'View the daily itinerary', price: 'From USD $1,455 / person' },
+  { title: 'Your private journey', tag: 'Planned around you', image: photos.walking, description: 'Bring your available days, interests and preferred pace. Let’s find a practical starting point.', detail: 'Personal trip planning', href: '/contact-us/?route=custom', action: 'Plan a private trek' },
+];
+const reasons = [
+  ['mountain','One region, a focused approach','A dedicated place to understand Ganesh Himal, compare route ideas and start planning.'],
+  ['chat','A direct conversation','Talk with our team through the dedicated Ganesh Himal Trek email and WhatsApp.'],
+  ['route','The route comes first','Discuss the actual approach, walking stages and exit before settling on the number of days.'],
+  ['document','A written trip proposal','Review the itinerary, services, cost and applicable terms before making a decision.'],
+  ['people','Space for your preferences','Tell us about your group, interests and pace so we can discuss suitable arrangements.'],
+  ['leaf','A considered village journey','Make room for the places along the trail, with overnight arrangements planned in advance.'],
+];
+const gallery = [photos.trail, photos.sunrise, photos.village, photos.yaks, photos.arch, photos.walking];
+---
+<BaseLayout homepage>
+  <section class="home-hero" aria-labelledby="hero-title">
+    <Image src={photos.trail.src} alt={photos.trail.alt} widths={[640, 960, 1440, 1920]} sizes="100vw" width={1920} format="webp" quality={82} loading="eager" fetchpriority="high" class="home-hero-image" />
+    <div class="home-hero-shade" aria-hidden="true"></div>
+    <div class="home-wrap home-hero-content">
+      <p class="home-eyebrow">Nepal · Beyond the familiar</p>
+      <h1 id="hero-title">Ganesh Himal Trek</h1>
+      <p class="home-hero-lead">A quieter trail. A closer connection.</p>
+      <p class="home-hero-description">Discover village paths, mountain horizons and a different side of Nepal. From Ruby Valley to a journey of your own, let’s find the route that feels right for you.</p>
+      <div class="home-actions"><a class="home-button" href="#trekking-routes">Explore the trekking routes</a><a class="home-button home-button-glass" href="#inquiry">Talk to our team</a></div>
+      <ul class="home-hero-points"><li><HomeIcon name="check" />Private trip planning</li><li><HomeIcon name="check" />Personal route advice</li><li><HomeIcon name="check" />A written proposal</li></ul>
+    </div>
+    <p class="home-photo-label">Preview photography · All photos are temporary Everest-region images</p>
+  </section>
+  <div class="home-wrap home-facts" aria-label="Trek planning at a glance">
+    {facts.map(fact => <div class="home-fact"><span class="home-icon-box"><HomeIcon name={fact.icon} /></span><div><span class="home-fact-label">{fact.label}</span>{fact.href ? <a href={fact.href}><strong>{fact.value}</strong></a> : <strong>{fact.value}</strong>}<small>{fact.note}</small></div></div>)}
+  </div>
+  <TripSectionNav sections={sections} />
+  <div class="home-trip-shell"><div class="home-wrap home-trip-grid"><div class="home-trip-main">
+  <section id="overview" class="home-trip-overview">
+    <div class="home-reading">
+      <p class="home-eyebrow">Meet the region</p><h2>Ganesh Himal Trek:<br />a different side of the Himalaya.</h2>
+      <p class="home-lead">For a journey shaped by village trails and mountain landscapes, start with Ganesh Himal.</p>
+      <p>“Ganesh Himal Trek” is not one single itinerary. You might be thinking of the village journey through Ruby Valley, a particular mountain objective, or a private trek built around your available time. Each starts with a different set of choices.</p>
+      <p>Our featured 18-day Ganesh Himal Base Camp Trek links Gatlang, Somdang, Pangsang and Shertung with the mountain camps around Kalo Seto Kunda. It includes time in Kathmandu, camping on the trail and an exploration day at base camp.</p>
+      <p>We help you work through the practical details: where to start, how much time to allow, the walking pace and where you will stay. Bring your dates and your questions. We’ll take the planning from there.</p>
+      <div class="home-overview-highlights"><article><HomeIcon name="home" /><h3>Make time for the villages</h3><p>Look beyond a day count. Consider the places and overnight stops along your route.</p></article><article><HomeIcon name="mountain" /><h3>Choose your own objective</h3><p>Keep a Ruby Valley journey distinct from a particular base-camp approach.</p></article></div>
+      <a class="home-text-link" href="/trekking-routes/">Compare the route options</a>
+    </div>
+  </section>
+  <TrekItinerary />
+  </div><TripPriceCard /></div></div>
+  <section id="cost" class="home-section home-wrap">
+    <div class="home-heading"><p class="home-eyebrow">A clear starting point</p><h2>Ganesh Himal Base Camp Trek cost</h2><p>The 18-day trek starts from <strong>USD {baseCampTrek.priceLabel} per person</strong>. Your final proposal confirms the price for your dates, group and agreed services.</p></div>
+    <div class="home-cost-grid"><div class="home-cost-table"><div class="home-cost-table-heading"><h3>What shapes your quotation</h3><span>Confirm in your proposal</span></div><dl>{[['Route & duration','Walking stages, total travel days and the chosen approach'],['Your group','Number of travellers and shared arrangements'],['Accommodation & meals','Each overnight stay, meals and any camping support'],['Guide & support','The team and services agreed for your itinerary'],['Transfers & documents','Road travel and applicable route requirements']].map(([label,detail])=><div><dt>{label}</dt><dd>{detail}</dd></div>)}</dl><p>Ask for a written total, its currency, inclusions, exclusions and applicable terms.</p></div><aside class="home-cost-note"><span class="home-icon-box"><HomeIcon name="calendar" /></span><h3>Have your dates ready?</h3><p>Share your travel month, number of people and available days. We’ll discuss the route before preparing your proposal.</p><a class="home-button" href="#inquiry">Ask for my quotation</a><p class="home-small-note">No booking or payment is made through this planner.</p></aside></div>
+  </section>
+  <section id="inclusions" class="home-section home-tint"><div class="home-wrap"><div class="home-heading"><p class="home-eyebrow">Know what you’re agreeing to</p><h2>What should your trek include?</h2><p>Use these as a proposal checklist. The services in your confirmed quote—not this general list—define your package.</p></div><div class="home-inclusion-grid"><article class="home-check-panel"><h3><HomeIcon name="check" />Confirm in your proposal</h3><ul><li>The day-by-day itinerary and total trip duration</li><li>Guide and any porter or camping support</li><li>Night-by-night accommodation arrangements</li><li>Meals, drinking-water arrangements and transfers</li><li>Applicable permits and document charges</li><li>Included services and a clear total price</li></ul></article><article class="home-check-panel home-check-panel-rust"><h3><HomeIcon name="document" />Ask about separate costs</h3><ul><li>International flights and Nepal entry arrangements</li><li>Your travel insurance and personal equipment</li><li>Extra nights or changes outside the agreed plan</li><li>Personal purchases, drinks and other extras</li><li>Any optional services, tips or additional support</li><li>Payment, cancellation and change terms</li></ul></article></div></div></section>
+  <TravellerReviews />
+  <section class="home-section home-wrap"><div class="home-heading home-heading-center"><p class="home-eyebrow">Thoughtful planning, from the start</p><h2>Why plan your trek with us?</h2><p>A focused platform and a personal conversation about the journey ahead.</p></div><div class="home-reasons">{reasons.map(([icon,title,text])=><article><span class="home-icon-box"><HomeIcon name={icon} /></span><h3>{title}</h3><p>{text}</p></article>)}</div></section>
+  <section id="trekking-routes" class="home-section home-tint"><div class="home-wrap"><div class="home-heading-row"><div class="home-heading"><p class="home-eyebrow">Find your way into Ganesh Himal</p><h2>Choose your trekking experience</h2><p>A route to explore. A mountain objective to discuss. A journey made personal.</p></div><a class="home-text-link" href="/trekking-routes/">Compare all options</a></div><div class="home-route-grid">{routeCards.map(card=><article class="home-route-card"><a href={card.href} class="home-card-photo" tabindex="-1" aria-hidden="true"><Image src={card.image.src} alt="" widths={[480,800]} sizes="(max-width: 640px) 90vw, (max-width: 1023px) 45vw, 30vw" width={800} format="webp" loading="lazy" /><span>{card.tag}</span></a><div class="home-card-body"><p class="home-card-meta">{card.detail}</p><h3><a href={card.href}>{card.title}</a></h3><p>{card.description}</p><div class="home-card-footer"><span>Personal planning<br /><strong>{card.price || 'Request a quote'}</strong></span><a href={card.href} class="home-text-link">{card.action}</a></div></div></article>)}</div><p class="home-image-note">Photography is for layout preview only. These Everest-region images will be replaced with Ganesh Himal photographs.</p></div></section>
+  <section id="faqs" class="home-section home-wrap"><div class="home-heading home-heading-center"><p class="home-eyebrow">Before you set out</p><h2>Your Ganesh Himal questions, answered</h2><p>A few useful things to know before choosing your route and dates.</p></div><div class="home-faq-list">{questions.map(([question,answer])=><details><summary>{question}<span class="home-plus" aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div><div class="home-faq-help"><span class="home-icon-box"><HomeIcon name="chat" /></span><div><h3>Still have a question?</h3><p>Tell us what you’re wondering. Our team will help you find a starting point.</p></div><a class="home-button home-button-outline" href={site.whatsapp} target="_blank" rel="noopener noreferrer">Ask us on WhatsApp</a></div></section>
+  <section class="home-assurance"><div class="home-wrap"><div class="home-heading home-heading-center"><p class="home-eyebrow">From the first question to your proposal</p><h2>Your trek. A considered plan.</h2></div><ol><li><span>01</span><h3>Share your ideas</h3><p>Your dates, your group, your interests.</p></li><li><span>02</span><h3>Explore the route</h3><p>Discuss the stages and practical details.</p></li><li><span>03</span><h3>Review your proposal</h3><p>Check the itinerary, services and terms.</p></li><li><span>04</span><h3>Decide with clarity</h3><p>Ask your questions before confirming.</p></li></ol><a class="home-text-link" href="/how-it-works/">See how trip planning works</a></div></section>
+  <section id="gallery" class="home-section home-wrap"><div class="home-heading-row"><div class="home-heading"><p class="home-eyebrow">A glimpse of the trail</p><h2>Mountains. Villages. Moments.</h2><p>Temporary gallery using your supplied Everest-region photos. Real Ganesh Himal photography will follow.</p></div><span class="home-pill">Preview gallery</span></div><div class="home-gallery">{gallery.map(photo=><figure><Image src={photo.src} alt={photo.alt} widths={[480,800]} sizes="(max-width: 640px) 45vw, 30vw" width={800} format="webp" loading="lazy" /></figure>)}</div></section>
+  <section id="inquiry" class="home-section home-tint"><div class="home-wrap home-inquiry-grid"><div class="home-inquiry-copy"><p class="home-eyebrow">Let’s plan something memorable</p><h2>Your Ganesh Himal<br />journey starts here.</h2><p class="home-lead">Have dates in mind, or just an idea? We’d love to hear it.</p><p>Tell us a little about your group, the time you have and what you want from the trail. We’ll discuss the possibilities and help you take the next step.</p><div class="home-inquiry-contacts"><a href={site.whatsapp} target="_blank" rel="noopener noreferrer"><span class="home-icon-box"><HomeIcon name="chat" /></span><span>WhatsApp<strong>{site.phone}</strong></span></a><a href={'mailto:'+site.email}><span class="home-icon-box"><HomeIcon name="mail" /></span><span>Email our team<strong>{site.email}</strong></span></a></div><p class="home-inquiry-note">The planner prepares a WhatsApp draft for you to review. Nothing is sent automatically, and email-form delivery will be connected later.</p></div><InquiryForm /></div></section>
+</BaseLayout>

@@ -1,0 +1,19 @@
+---
+import HomeIcon from './HomeIcon.astro';
+import { site } from '../data/site';
+import { baseCampTrek as trek } from '../data/base-camp-trek';
+interface Props { name?: string; days?: number; route?: string; priceLabel?: string | null; currency?: string; badge?: string; benefits?: string[]; }
+const {name = trek.name, days = trek.days, route = 'base-camp', priceLabel = trek.priceLabel, currency = trek.currency, badge = 'Base camp trek', benefits = ['18-day Kathmandu-to-Kathmandu plan', 'Hotels, camping & a lodge stay', 'An exploration day at base camp', 'A detailed written trip proposal']} = Astro.props;
+const whatsapp = site.whatsapp + '?text=' + encodeURIComponent(`Hello, I would like to enquire about the ${days}-day ${name}${priceLabel ? ', starting from '+currency+' '+priceLabel+' per person' : '. Please send a quote for my dates and group'}.`);
+---
+<aside class="trip-price-card" aria-label={name+' price and enquiries'}>
+  <span class="trip-price-tag">{badge}</span>
+  <p class="trip-price-from">{priceLabel ? 'From · '+currency : 'Your private journey'}</p>
+  <div class:list={['trip-price-line', {'trip-price-on-request': !priceLabel}]}><strong>{priceLabel || 'Request a quote'}</strong>{priceLabel && <span>/ person</span>}</div>
+  <a href="#itinerary" class="trip-duration-link">{days}-day trip · View itinerary</a>
+  <details class="trip-group-enquiry"><summary>Travelling with a group?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5" /></svg></summary><p>Share your group size and travel dates. We’ll confirm your group’s quotation, inclusions and applicable terms before you book.</p></details>
+  <div class="trip-price-actions"><a class="home-button trip-primary-button" href={'/contact-us/?route='+route}>Make an enquiry</a><a class="home-button home-button-outline" href={whatsapp} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></div>
+  <ul class="trip-price-benefits">{benefits.map(benefit=><li><HomeIcon name="check" />{benefit}</li>)}</ul>
+  <p class="trip-price-terms">{priceLabel ? 'Starting price in '+currency+' per person.' : 'Price on request for your dates and group.'} Confirm availability, inclusions and the final price with our team. An enquiry is not a booking.</p>
+  <div class="trip-instant-help"><div><span>Instant help</span><strong>Call or WhatsApp</strong></div><a href="tel:+9779866735560" aria-label={'Call Ganesh Himal Trek on '+site.phone}><HomeIcon name="phone" /></a><a class="trip-whatsapp" href={whatsapp} aria-label="Ask about this trek on WhatsApp" target="_blank" rel="noopener noreferrer"><HomeIcon name="chat" /></a></div>
+</aside>

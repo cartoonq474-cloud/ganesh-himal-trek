@@ -1,0 +1,48 @@
+---
+import { site } from '../data/site';
+import team from '../data/team.json';
+interface Props { defaultRoute?: 'choose' | 'ruby-valley' | 'base-camp' | 'custom'; }
+const { defaultRoute = 'choose' } = Astro.props;
+---
+<form id="trip-planner" class="inquiry-form" data-whatsapp={site.whatsapp} data-guides={JSON.stringify(Object.fromEntries(team.map(member => [member.id, member.name])))}>
+  <h2>Your trip outline</h2><p class="form-intro">A few details will help us start the conversation. Your name and group size are required.</p>
+  <fieldset disabled id="planner-fields"><legend class="sr-only">Trip details</legend>
+    <div class="form-row"><label>Your name *<input name="name" autocomplete="name" required maxlength="80" placeholder="Full name" /></label><label>Group size *<select name="group" required><option value="">Choose your group size</option><option>1 person</option><option>2 people</option><option>3–5 people</option><option>6 or more</option><option>Not sure yet</option></select></label></div>
+    <div class="form-row"><label>Travel month <span>(optional)</span><input type="month" name="month" /></label><label>Interested in<select name="route"><option value="choose" selected={defaultRoute === 'choose'}>Help me choose</option><option value="ruby-valley" selected={defaultRoute === 'ruby-valley'}>Ruby Valley Trek</option><option value="base-camp" selected={defaultRoute === 'base-camp'}>Ganesh Himal Base Camp Trek — 18 days</option><option value="custom" selected={defaultRoute === 'custom'}>Private / custom planning</option></select></label></div>
+    <label>What would you like us to know? <span>(optional)</span><textarea name="message" rows="5" maxlength="2000" placeholder="Your available days, walking experience, interests or questions…"></textarea></label>
+    <p class="form-note">This form prepares a WhatsApp message; it does not send an email or book a trek. Your details stay in this page until you open WhatsApp. Please don’t include passport, payment or sensitive medical details. <a href="/privacy-policy/">Read our privacy notice.</a></p>
+    <button class="button" type="submit">Prepare my WhatsApp message</button>
+  </fieldset>
+  <noscript><p>This planner needs JavaScript. You can still <a href={site.whatsapp}>contact us on WhatsApp</a> or <a href={'mailto:'+site.email}>email our team</a>.</p></noscript>
+  <p id="form-status" role="status" aria-live="polite" class="form-status"></p><a id="whatsapp-send" class="button prepared-link" href={site.whatsapp} target="_blank" rel="noopener noreferrer" hidden>Open WhatsApp to review & send</a>
+</form>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#trip-planner');
+  const fields = document.querySelector<HTMLFieldSetElement>('#planner-fields');
+  const status = document.querySelector<HTMLElement>('#form-status');
+  const link = document.querySelector<HTMLAnchorElement>('#whatsapp-send');
+  const route = form?.querySelector<HTMLSelectElement>('select[name="route"]');
+  const name = form?.querySelector<HTMLInputElement>('input[name="name"]');
+  const preference = new URLSearchParams(window.location.search).get('route');
+  if (route && preference && Array.from(route.options).some(option => option.value === preference)) route.value = preference;
+  const guideId = new URLSearchParams(window.location.search).get('guide');
+  const guideNames: Record<string, string> = JSON.parse(form?.dataset.guides || '{}');
+  const notes = form?.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+  if (guideId && Object.hasOwn(guideNames, guideId) && notes && !notes.value) {
+    notes.value = 'I would like to enquire about trekking with ' + guideNames[guideId] + '. Please let me know their availability for my trip.';
+  }
+  if (fields) fields.disabled = false;
+  form?.addEventListener('submit', event => {
+    event.preventDefault();
+    name?.setCustomValidity(name.value.trim() ? '' : 'Please enter your name.');
+    if (!form.reportValidity() || !link || !status) return;
+    const data = new FormData(form);
+    const message = ['Hello Ganesh Himal Trek, I would like help planning a trek.', 'Name: '+String(data.get('name')).trim(), 'Group: '+data.get('group'), 'Travel month: '+(data.get('month') || 'Flexible'), 'Interest: '+route?.selectedOptions[0].textContent, 'Notes: '+(String(data.get('message') || '').trim() || 'No additional notes')].join('\n');
+    link.href = form.dataset.whatsapp + '?text=' + encodeURIComponent(message);
+    link.hidden = false;
+    status.textContent = 'Your message is ready. Nothing has been sent yet. Open WhatsApp, review it and press Send.';
+    link.focus();
+  });
+  form?.addEventListener('input', () => { name?.setCustomValidity(''); if (link) link.hidden = true; if (status) status.textContent = ''; });
+  form?.addEventListener('change', () => { if (link) link.hidden = true; if (status) status.textContent = ''; });
+</script>

@@ -1,0 +1,76 @@
+---
+import Logo from './Logo.astro';
+import HomeIcon from './HomeIcon.astro';
+import { site } from '../data/site';
+import { reviewContent } from '../data/reviews';
+import '../styles/header.css';
+const path = Astro.url.pathname;
+const reviewsHref = '/reviews/';
+const groups = [
+  { label: 'Treks', links: [{ label: 'All trekking routes', href: '/trekking-routes/' }, { label: 'Ruby Valley Trek', href: '/ruby-valley-trek/' }] },
+  { label: 'Planning', links: [{ label: 'Permits & guides', href: '/trekking-permits/' }, { label: 'How it works', href: '/how-it-works/' }] },
+  { label: 'About us', links: [{ label: 'About Ganesh Himal Trek', href: '/about-us/' }, { label: 'Our Team', href: '/our-team/' }] },
+];
+const shortcuts = [{ label: 'Fixed departures', icon: 'calendar' }, { label: 'Group booking', icon: 'people' }, { label: 'Find us', icon: 'pin' }];
+---
+<div class="trek-topbar">
+  <div class="trek-header-wrap trek-topbar-inner">
+    <div class="trek-contacts">
+      <a href={'mailto:' + site.email}><HomeIcon name="mail" /><span class="trek-email-full">{site.email}</span><span class="trek-email-short">Email us</span></a>
+      <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={'WhatsApp ' + site.phone}><HomeIcon name="phone" /><span>{site.phone}</span></a>
+    </div>
+    <div class="trek-shortcuts">
+      {shortcuts.map((item, index) => <a href="/contact-us/" class:list={{ 'trek-departures': index === 0 }}><HomeIcon name={item.icon} />{item.label}</a>)}
+      {reviewContent.platforms.map(platform => <a href={platform.profileUrl} target="_blank" rel="noopener noreferrer" aria-label={platform.name + ' reviews'}><img src={platform.logo} alt="" width={platform.id === 'google' ? 20 : 26} height="20" class:list={{ 'trek-owl': platform.id === 'tripadvisor' }} />{platform.id === 'google' ? 'Reviews' : 'Tripadvisor'}</a>)}
+    </div>
+  </div>
+</div>
+<header class="trek-header">
+  <div class="trek-header-wrap trek-header-inner">
+    <Logo />
+    <button class="trek-menu-toggle" aria-controls="trek-navigation" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>Menu</button>
+    <nav id="trek-navigation" aria-label="Main navigation">
+      <a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a>
+      {groups.map(group => <details class="trek-dropdown"><summary class:list={{ 'trek-group-active': group.links.some(link => link.href === path) }}>{group.label}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" /></svg></summary><div class="trek-dropdown-panel">{group.links.map(link => <a href={link.href} aria-current={path === link.href ? 'page' : undefined}>{link.label}</a>)}</div></details>)}
+      <a href={reviewsHref} aria-current={path === reviewsHref ? 'page' : undefined}>Traveller Reviews</a>
+      <a href="/blog/" aria-current={path === '/blog/' ? 'page' : undefined}>Blog</a>
+      <a href="/contact-us/" aria-current={path === '/contact-us/' ? 'page' : undefined}>Contact</a>
+      <a class="trek-header-cta" href="/contact-us/">Plan your trek <span aria-hidden="true">→</span></a>
+      <div class="trek-mobile-shortcuts" aria-label="More links">
+        {shortcuts.map(item => <a href="/contact-us/"><HomeIcon name={item.icon} />{item.label}</a>)}
+        {reviewContent.platforms.map(platform => <a href={platform.profileUrl} target="_blank" rel="noopener noreferrer"><img src={platform.logo} alt="" width={platform.id === 'google' ? 20 : 26} height="20" />{platform.name} reviews</a>)}
+      </div>
+    </nav>
+  </div>
+</header>
+<noscript><style is:inline>.trek-menu-toggle{display:none!important}@media(max-width:1199px){#trek-navigation{display:flex!important;position:static;max-height:none;box-shadow:none}}</style></noscript>
+<script>
+  const menu = document.querySelector<HTMLButtonElement>('.trek-menu-toggle');
+  const nav = document.querySelector<HTMLElement>('#trek-navigation');
+  const dropdowns = Array.from(document.querySelectorAll<HTMLDetailsElement>('.trek-dropdown'));
+  const closeDropdowns = () => dropdowns.forEach(dropdown => { dropdown.open = false; });
+  const close = () => { menu?.setAttribute('aria-expanded', 'false'); nav?.classList.remove('is-open'); closeDropdowns(); };
+  menu?.addEventListener('click', () => {
+    const open = menu.getAttribute('aria-expanded') !== 'true';
+    menu.setAttribute('aria-expanded', String(open));
+    nav?.classList.toggle('is-open', open);
+    if (!open) closeDropdowns();
+  });
+  nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', close));
+  dropdowns.forEach(dropdown => dropdown.addEventListener('toggle', () => {
+    if (dropdown.open) dropdowns.forEach(other => { if (other !== dropdown) other.open = false; });
+  }));
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const openDropdown = dropdowns.find(dropdown => dropdown.open);
+    if (openDropdown) { openDropdown.open = false; openDropdown.querySelector('summary')?.focus(); }
+    else if (menu?.getAttribute('aria-expanded') === 'true') { close(); menu.focus(); }
+  });
+  document.addEventListener('click', event => {
+    if (event.target instanceof Node && !nav?.contains(event.target) && !menu?.contains(event.target)) close();
+  });
+  document.addEventListener('focusin', event => {
+    if (event.target instanceof Node && !nav?.contains(event.target) && !menu?.contains(event.target)) close();
+  });
+  window.matchMedia('(min-width: 1200px)').addEventListener('change', close);
+</script>

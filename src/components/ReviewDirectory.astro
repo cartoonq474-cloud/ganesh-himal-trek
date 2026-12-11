@@ -1,0 +1,72 @@
+---
+import { reviewContent } from '../data/reviews';
+const { customers, platforms } = reviewContent;
+const trips = [...new Set(customers.map(review => review.trip))].sort();
+---
+<div class="reviews-directory container" data-review-directory>
+  <aside class="directory-sidebar" aria-labelledby="review-filter-title">
+    <div class="directory-filter-panel"><h2 id="review-filter-title">Find a traveller story</h2><p>{customers.length} selected reviews</p>
+      <form data-review-filters hidden>
+        <label for="review-search">Search reviews</label><input id="review-search" name="search" type="search" placeholder="Name, trek or keyword…" autocomplete="off" />
+        <label for="review-source">By platform</label><select id="review-source" name="source"><option value="">All platforms</option>{platforms.map(platform => <option value={platform.name}>{platform.name} ({customers.filter(review => review.source === platform.name).length})</option>)}</select>
+        <label for="review-trip">By trek or journey</label><select id="review-trip" name="trip"><option value="">All journeys</option>{trips.map(trip => <option value={trip}>{trip}</option>)}</select>
+        <button type="reset" class="directory-reset">Clear filters</button>
+      </form>
+      <noscript><p>Browse all traveller stories below, or follow the links to Google and Tripadvisor.</p></noscript>
+    </div>
+    <div class="directory-share"><span class="directory-kicker">BEEN ON THE TRAIL WITH US?</span><h2>Your story matters.</h2><p>Share the moments, people and places that made your journey memorable.</p><a href="#share-experience">Share your experience <span aria-hidden="true">↗</span></a></div>
+  </aside>
+  <section class="directory-results" aria-labelledby="review-list-title">
+    <div class="directory-results-heading"><div><h2 id="review-list-title">Traveller stories</h2><p role="status" aria-live="polite" aria-atomic="true" data-review-count>Showing all {customers.length} reviews</p></div><label class="directory-sort" data-review-sort-label hidden>Sort by<select data-review-sort><option value="featured">Featured order</option><option value="newest">Newest dated first</option></select></label></div>
+    <p class="directory-editorial-note">Selected summaries from Google and Tripadvisor, with each traveller’s original journey and source link.</p>
+    <div class="directory-review-list" data-review-list>
+      {customers.map(review => {
+        const platform = platforms.find(platform => platform.name === review.source);
+        const initials = review.name.split(' ').map(word => word[0]).slice(0, 2).join('').toUpperCase();
+        return <article class="directory-review" data-review-entry data-source={review.source} data-trip={review.trip} data-search={[review.name, review.title, review.excerpt, review.trip].join(' ').toLowerCase()} data-date={review.date || ''}>
+          <header class="directory-review-heading"><div class="directory-review-author"><span class="directory-avatar" aria-hidden="true">{initials}</span><div><h3>{review.name}</h3><p>{review.trip}</p></div></div>{platform && <a class="directory-source-icon" href={review.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={'View ' + review.name + ' review source on ' + platform.name}><img src={platform.logo} alt="" width={platform.id === 'google' ? 24 : 30} height={platform.id === 'google' ? 24 : 20} loading="lazy" decoding="async" /></a>}</header>
+          <h4>{review.title}</h4><p class="directory-review-text">{review.excerpt}</p>
+          <footer class="directory-review-footer"><span class="directory-trip-tag">{review.trip}</span>{review.date && <time datetime={review.date}>{new Date(review.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</time>}<a href={review.sourceUrl} target="_blank" rel="noopener noreferrer">{review.source === 'Google' ? 'View Google reviews' : 'Read original review'} <span aria-hidden="true">↗</span></a></footer>
+        </article>;
+      })}
+    </div>
+    <div class="directory-empty" data-review-empty hidden><h3>No matching stories yet</h3><p>Try another keyword, platform or journey.</p><button type="button" data-review-clear>Show all reviews</button></div>
+  </section>
+</div>
+<script>
+  const directory = document.querySelector<HTMLElement>('[data-review-directory]');
+  if (directory) {
+    const form = directory.querySelector<HTMLFormElement>('[data-review-filters]')!;
+    const search = directory.querySelector<HTMLInputElement>('#review-search')!;
+    const source = directory.querySelector<HTMLSelectElement>('#review-source')!;
+    const trip = directory.querySelector<HTMLSelectElement>('#review-trip')!;
+    const sort = directory.querySelector<HTMLSelectElement>('[data-review-sort]')!;
+    const count = directory.querySelector<HTMLElement>('[data-review-count]')!;
+    const empty = directory.querySelector<HTMLElement>('[data-review-empty]')!;
+    const list = directory.querySelector<HTMLElement>('[data-review-list]')!;
+    const cards = Array.from(directory.querySelectorAll<HTMLElement>('[data-review-entry]'));
+    const update = () => {
+      const keywords = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let visible = 0;
+      cards.forEach(card => {
+        const matches = (!source.value || card.dataset.source === source.value) && (!trip.value || card.dataset.trip === trip.value) && keywords.every(word => (card.dataset.search || '').includes(word));
+        card.hidden = !matches;
+        if (matches) visible++;
+      });
+      const ordered = sort.value === 'newest' ? [...cards].sort((a, b) => (b.dataset.date || '').localeCompare(a.dataset.date || '')) : cards;
+      ordered.forEach(card => list.append(card));
+      count.textContent = visible === cards.length ? 'Showing all ' + visible + ' reviews' : 'Showing ' + visible + ' of ' + cards.length + ' reviews';
+      empty.hidden = visible !== 0;
+    };
+    const reset = () => { search.value = ''; source.value = ''; trip.value = ''; sort.value = 'featured'; update(); };
+    form.hidden = false;
+    directory.querySelector<HTMLElement>('[data-review-sort-label]')!.hidden = false;
+    form.addEventListener('submit', event => event.preventDefault());
+    form.addEventListener('input', update);
+    form.addEventListener('change', update);
+    form.addEventListener('reset', event => { event.preventDefault(); reset(); });
+    sort.addEventListener('change', update);
+    directory.querySelector<HTMLButtonElement>('[data-review-clear]')?.addEventListener('click', () => { reset(); search.focus(); });
+    update();
+  }
+</script>
