@@ -48,10 +48,10 @@
   text-transform: uppercase;
 }
 .footer-partner-logo {
-  width: 226px;
+  width: 113px;
   max-width: 100%;
-  padding: 8px;
-  border-radius: 4px;
+  padding: 4px;
+  border-radius: 2px;
   background: #fff;
 }
 .footer-partner-logo img { display: block; width: 100%; height: auto; }
