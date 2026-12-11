@@ -2,6 +2,8 @@
 
 ## GitHub Pages deployment
 
+Footer update: the Ganesh Himal logo is 175px wide including its white padding. Facebook, Instagram, Pinterest and LinkedIn icons currently point to `/contact-us/`; update `footerSocialLinks` in `src/data/footer.ts` when profile URLs are ready. The company panel is explicitly attributed to Nepal Intrepid Treks & Expedition Pvt. Ltd. Its TAAN membership (2016-1599), registration (145190/072/073), PAN (603933314) and tourism licence (2102) were read from the certificates on https://www.nepalintrepidtreks.com/legal-documents on 11 December 2026. Exact certificate URLs are recorded beside the data. The registration certificate takes precedence over the differing TAAN directory transcription. Contact details and the Nepal Intrepid logo remain together in the right footer column.
+
 Repository: https://github.com/cartoonq474-cloud/ganesh-himal-trek
 
 Website: https://cartoonq474-cloud.github.io/ganesh-himal-trek/

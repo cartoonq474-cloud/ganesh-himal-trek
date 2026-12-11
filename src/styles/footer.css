@@ -1,7 +1,29 @@
 .site-footer .footer-grid {
-  grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, .95fr)) minmax(0, 1.2fr);
   gap: 36px;
 }
+.site-footer .footer-brand > p { margin-top: 18px; }
+.footer-social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.footer-social a {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border: 1px solid #ffffff30; color: #c4d3ca;
+  transition: color .2s, background .2s, border-color .2s;
+}
+.footer-social a:hover { color: #fff; background: #ffffff0d; border-color: #b9ccc0; }
+.footer-company { margin-top: 26px; }
+.footer-company .footer-company-name { color: #b9ccc0; font-size: .75rem; line-height: 1.65; }
+.footer-company-name strong { font-weight: 500; color: #e8eee8; }
+.footer-credentials {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 12px 0 0; border: 1px solid #ffffff30;
+}
+.footer-credentials > div { min-width: 0; padding: 13px 12px; }
+.footer-credentials > div:nth-child(even) { border-left: 1px solid #ffffff30; }
+.footer-credentials > div:nth-child(n+3) { border-top: 1px solid #ffffff30; }
+.footer-credentials dt { font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; color: #b9ccc0; line-height: 1.6; }
+.footer-credentials dd { margin: 5px 0 0; color: #fff; font-size: .8125rem; font-weight: 600; line-height: 1.6; overflow-wrap: anywhere; }
+.footer-company-documents { display: inline-block; margin-top: 12px; padding-block: 5px; color: #c4d3ca; font-size: .75rem; text-decoration: underline; text-underline-offset: 3px; }
+.footer-company-documents:hover { color: #fff; }
 .footer-details .footer-contact > a {
   display: block;
   padding-block: 6px;

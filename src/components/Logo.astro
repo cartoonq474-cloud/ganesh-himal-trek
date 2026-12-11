@@ -6,7 +6,7 @@ const { footer = false } = Astro.props;
 ---
 <a class="brand" href="/" aria-label="Ganesh Himal Trek home">
   <span class="brand-artwork">
-    <Image src={logo} alt="Ganesh Himal Trek" widths={[192, 384, 576]} sizes={footer ? '230px' : '(max-width: 1199px) 108px, 120px'} width={576} height={576} format="webp" quality={90} loading={footer ? 'lazy' : 'eager'} />
+    <Image src={logo} alt="Ganesh Himal Trek" widths={[192, 384, 576]} sizes={footer ? '159px' : '(max-width: 1199px) 108px, 120px'} width={576} height={576} format="webp" quality={90} loading={footer ? 'lazy' : 'eager'} />
   </span>
 </a>
 
@@ -15,7 +15,7 @@ const { footer = false } = Astro.props;
   /* Frame the artwork's blank top/bottom margins without altering the source. */
   .brand-artwork { display: block; width: 120px; aspect-ratio: 3 / 2; overflow: hidden; background: #fff; }
   .brand-artwork img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-  :global(.footer-brand) .brand { padding: 10px; border-radius: 6px; background: #fff; }
-  :global(.footer-brand) .brand-artwork { width: 230px; max-width: 100%; }
+  :global(.footer-brand) .brand { padding: 8px; border-radius: 6px; background: #fff; }
+  :global(.footer-brand) .brand-artwork { width: 159px; max-width: 100%; }
   @media (max-width: 1199px) { .brand-artwork { width: 108px; } }
 </style>
