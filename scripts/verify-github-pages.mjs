@@ -36,6 +36,10 @@ async function walk(directory) {
   }
 }
 await walk('dist');
+for (const [route, label] of [['/', 'Home'], ['/about-us/', 'About Ganesh Himal Trek']]) {
+  const html = await readFile(join('dist', route, 'index.html'), 'utf8');
+  assert(html.includes(`href="${base}${route}" aria-current="page">${label}`), `Current navigation missing: ${route}`);
+}
 for (const reference of references) {
   const file = join('dist', decodeURIComponent(reference), reference.endsWith('/') ? 'index.html' : '');
   assert((await stat(file)).isFile(), `Missing asset or route: ${reference}`);

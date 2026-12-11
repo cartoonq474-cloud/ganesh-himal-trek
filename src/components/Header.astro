@@ -4,7 +4,8 @@ import HomeIcon from './HomeIcon.astro';
 import { site } from '../data/site';
 import { reviewContent } from '../data/reviews';
 import '../styles/header.css';
-const path = Astro.url.pathname;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.url.pathname.slice(base.length) || '/';
 const reviewsHref = '/reviews/';
 const groups = [
   { label: 'Treks', links: [{ label: 'All trekking routes', href: '/trekking-routes/' }, { label: 'Ruby Valley Trek', href: '/ruby-valley-trek/' }] },
